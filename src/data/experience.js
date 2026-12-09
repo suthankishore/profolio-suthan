@@ -35,7 +35,7 @@ export const experienceData = [
     periodBadge: "2026 — Present",
     isCurrent: true,
     points: [
-      "Designed, engineered, and deployed 5+ production client web applications—including Thatha Patti Kadai POS, V2 Cinematic Studio Portal, Madhuram Honey D2C, Sidx, and Soleva.",
+      "Designed, engineered, and deployed 4 production client web applications—including Thatha Patti Kadai POS, V2 Cinematic Studio Portal, Madhuram Honey D2C, and Sidx Portfolio.",
       "Owned the complete delivery lifecycle from client requirement discovery and SQL schema design to WhatsApp/API automation and cloud hosting."
     ],
     techPills: ["React", "Python", "Django / Flask", "SQL", "Vercel & Render"]

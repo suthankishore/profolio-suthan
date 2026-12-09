@@ -179,6 +179,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
     else if (onOpenProject) onOpenProject(project);
   };
 
+  const clientProjectsCount = projectsData.filter((p) => p.type === 'client').length;
   const filteredProjects = activeFilter === 'all'
     ? projectsData
     : projectsData.filter((p) => p.type === 'client');
@@ -207,7 +208,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                 : 'border-transparent text-mutedSilver hover:text-crispWhite'
             }`}
           >
-            ALL (06)
+            ALL ({String(projectsData.length).padStart(2, '0')})
           </button>
           <button
             id="filter-client"
@@ -218,7 +219,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                 : 'border-transparent text-mutedSilver hover:text-crispWhite'
             }`}
           >
-            CLIENT PROJECTS (05)
+            CLIENT PROJECTS ({String(clientProjectsCount).padStart(2, '0')})
           </button>
         </div>
       </div>
@@ -298,9 +299,9 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                     </span>
                   ))}
                 </div>
-                <span className="px-3 py-1.5 rounded-lg bg-white/[0.04] group-hover:bg-crimson group-hover:text-crispWhite border border-white/[0.08] group-hover:border-crimson text-silver font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-sm group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
+                <span className="px-3.5 py-1.5 rounded-lg bg-crimson group-hover:bg-[#e01b1a] text-crispWhite border border-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-[0_2px_12px_rgba(212,21,20,0.28)] group-hover:shadow-[0_0_20px_rgba(212,21,20,0.55)] shrink-0">
                   <span>Explore Live UI</span>
-                  <span className="group-hover:translate-x-0.5 transition-transform font-bold">→</span>
+                  <span className="group-hover:translate-x-1 group-hover:scale-110 transition-transform duration-300 font-bold">→</span>
                 </span>
               </div>
             </div>
@@ -357,7 +358,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
               {/* Clean 3-Row Scannable Milestone List */}
               <div className="divide-y divide-borderDark/70 border-t border-b border-borderDark/70 text-xs sm:text-sm">
                 <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-emerald-400 pt-0.5">✓ DONE</span>
+                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
                   <span className="text-silver">Public Portal &amp; <strong className="text-crispWhite font-medium">RAG Chatbot</strong> (Vector DB + FastAPI <code className="text-crimson font-mono">/chat</code> + Gemini)</span>
                 </div>
                 <div className="py-2.5 flex items-start gap-3">
@@ -412,7 +413,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
               {/* Clean 3-Row Scannable Milestone List */}
               <div className="divide-y divide-borderDark/70 border-t border-b border-borderDark/70 text-xs sm:text-sm">
                 <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-emerald-400 pt-0.5">✓ DONE</span>
+                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
                   <span className="text-silver"><strong className="text-crispWhite font-medium">3-Portal Workflow</strong> (Customer, Admin, Technician) + 7-stage status timeline</span>
                 </div>
                 <div className="py-2.5 flex items-start gap-3">

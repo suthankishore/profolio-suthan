@@ -82,7 +82,13 @@ export default function App() {
       </main>
 
       {/* Minimal Footer */}
-      <Footer />
+      <Footer
+        onNavigateHome={() => {
+          setActiveView('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onShowToast={showToast}
+      />
 
       {/* Interactive Case Study Modal */}
       <ProjectModal

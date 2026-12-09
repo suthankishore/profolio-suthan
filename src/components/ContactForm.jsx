@@ -5,6 +5,7 @@ export default function ContactForm({ onShowToast }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     inquiryType: 'Freelance Project',
     message: ''
   });
@@ -31,6 +32,7 @@ export default function ContactForm({ onShowToast }) {
       setFormData({
         name: '',
         email: '',
+        phone: '',
         inquiryType: 'Freelance Project',
         message: ''
       });
@@ -71,23 +73,24 @@ export default function ContactForm({ onShowToast }) {
           </div>
         </div>
 
-        {/* Name and Email side-by-side */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="block font-mono text-[10px] sm:text-[11px] text-mutedSilver uppercase tracking-wider font-semibold">
-              YOUR NAME *
-            </label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Anand Sharma"
-              required
-              className="w-full bg-[#111111] border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-crimson/80 focus:ring-1 focus:ring-crimson/80 transition-colors"
-            />
-          </div>
+        {/* Name */}
+        <div className="space-y-1.5">
+          <label className="block font-mono text-[10px] sm:text-[11px] text-mutedSilver uppercase tracking-wider font-semibold">
+            YOUR NAME *
+          </label>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Anand Sharma"
+            required
+            className="w-full bg-[#111111] border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-crimson/80 focus:ring-1 focus:ring-crimson/80 transition-colors"
+          />
+        </div>
 
+        {/* Email and Mobile Number side-by-side */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="block font-mono text-[10px] sm:text-[11px] text-mutedSilver uppercase tracking-wider font-semibold">
               YOUR EMAIL *
@@ -99,6 +102,20 @@ export default function ContactForm({ onShowToast }) {
               onChange={handleChange}
               placeholder="anand@company.com"
               required
+              className="w-full bg-[#111111] border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-crimson/80 focus:ring-1 focus:ring-crimson/80 transition-colors"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block font-mono text-[10px] sm:text-[11px] text-mutedSilver uppercase tracking-wider font-semibold">
+              MOBILE NUMBER
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="+91 98765 43210"
               className="w-full bg-[#111111] border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-crimson/80 focus:ring-1 focus:ring-crimson/80 transition-colors"
             />
           </div>

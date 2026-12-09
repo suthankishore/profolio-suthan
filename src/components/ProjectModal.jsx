@@ -193,8 +193,23 @@ const getNormalizedId = (p) => {
   return id;
 };
 
+const renderTitledBullet = (text) => {
+  const colonIdx = text.indexOf(':');
+  if (colonIdx === -1 || colonIdx > 48) {
+    return <span>{text}</span>;
+  }
+  const lead = text.slice(0, colonIdx);
+  const rest = text.slice(colonIdx + 1).trim();
+  return (
+    <span>
+      <strong className="text-crispWhite font-semibold">{lead}:</strong> {rest}
+    </span>
+  );
+};
+
 export default function ProjectModal({ project, isOpen, onClose, onShowToast }) {
   const normId = getNormalizedId(project);
+  const modalContainerRef = useRef(null);
 
   // Common state
   const [panelReady, setPanelReady] = useState(false);
@@ -273,6 +288,9 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
   useEffect(() => {
     if (isOpen && project) {
       document.body.style.overflow = 'hidden';
+      if (modalContainerRef.current) {
+        modalContainerRef.current.scrollTop = 0;
+      }
       const frame = requestAnimationFrame(() => setPanelReady(true));
       
       // Reset individual demo states
@@ -2356,6 +2374,7 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
 
   return (
     <div
+      ref={modalContainerRef}
       id="project-modal"
       className="fixed inset-0 z-50 flex flex-col bg-obsidian overflow-y-auto"
       role="dialog"
@@ -2377,31 +2396,33 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
         }`}
       >
         {/* Main Single-Scroll Editorial Case Study Content */}
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12 space-y-12">
+        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-12 space-y-0">
+          {/* Above-the-Fold Full-Viewport Hero Wrapper */}
+          <div className="min-h-screen flex flex-col justify-between py-6 sm:py-8">
+            {/* Clean Top Navigation Bar: Top-Left Back Pill | Top-Right ESC Close */}
+            <div className="flex items-center justify-between border-b border-borderDark/70 pb-5">
+              <button
+                onClick={handleClose}
+                aria-label="Back to All Projects"
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-borderDark hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs sm:text-[13px] font-medium text-crispWhite transition-all cursor-pointer group shadow-sm"
+              >
+                <span className="text-crimson font-bold transition-transform group-hover:-translate-x-1">←</span>
+                <span>All Projects</span>
+              </button>
 
-          {/* Clean Top Navigation Bar: Top-Left Back Pill | Top-Right ESC Close */}
-          <div className="flex items-center justify-between border-b border-borderDark/70 pb-5">
-            <button
-              onClick={handleClose}
-              aria-label="Back to All Projects"
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-borderDark hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs sm:text-[13px] font-medium text-crispWhite transition-all cursor-pointer group shadow-sm"
-            >
-              <span className="text-crimson font-bold transition-transform group-hover:-translate-x-1">←</span>
-              <span>All Projects</span>
-            </button>
+              <button
+                onClick={handleClose}
+                aria-label="Close Project Case Study"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-borderDark hover:border-crimson bg-surface text-silver hover:text-crispWhite font-mono text-[11px] transition-colors cursor-pointer"
+              >
+                <span>ESC</span>
+                <span className="text-crimson font-bold">✕</span>
+              </button>
+            </div>
 
-            <button
-              onClick={handleClose}
-              aria-label="Close Project Case Study"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-borderDark hover:border-crimson bg-surface text-silver hover:text-crispWhite font-mono text-[11px] transition-colors cursor-pointer"
-            >
-              <span>ESC</span>
-              <span className="text-crimson font-bold">✕</span>
-            </button>
-          </div>
-
-          {/* SECTION 1 (ABOVE THE FOLD): LEFT TITLE/DESC/STACK | RIGHT UI */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* SECTION 1 (ABOVE THE FOLD): LEFT TITLE/DESC/STACK | RIGHT UI */}
+            <div className="flex-1 flex items-center py-8">
+              <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             
             {/* Left: Category + Title + Desc + Core Tech Stack + Crimson Live Demo CTA (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
@@ -2421,7 +2442,7 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
 
                 {/* Core Engineering Tech Stack Pills */}
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {(project.tech || project.tags || []).map((t, idx) => (
+                  {(project.tech || project.tags || []).slice(0, 4).map((t, idx) => (
                     <span key={idx} className="font-mono text-xs text-silver px-3 py-1 rounded-md bg-surface border border-borderDark">
                       {t}
                     </span>
@@ -2429,7 +2450,7 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 </div>
               </div>
 
-              {/* Theme Crimson Primary Action + Dark GitHub Action */}
+              {/* Theme Crimson Primary Action + Chrome Silver GitHub Action */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
@@ -2440,9 +2461,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                     notify('Opening Live Production Deployment ↗');
                     window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
                   }}
-                  className="flex-1 min-w-[150px] text-center px-5 py-3 rounded-lg bg-crimson hover:bg-[#b51110] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-lg cursor-pointer"
+                  className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
                 >
-                  Live Demo ↗
+                  <span>Live Demo</span>
+                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </a>
                 <a
                   href={project.githubUrl || 'https://github.com/suthankishore'}
@@ -2453,9 +2475,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                     notify('Opening GitHub Repository ↗');
                     window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
                   }}
-                  className="flex-1 min-w-[150px] text-center px-5 py-3 rounded-lg border border-borderDark hover:border-crispWhite bg-surface hover:bg-[#141414] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer"
+                  className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
                 >
-                  GitHub Code ↗
+                  <span>GitHub Code</span>
+                  <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </a>
               </div>
             </div>
@@ -2467,61 +2490,112 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               </div>
             </div>
 
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-center">
+              <span className="font-mono text-[10px] tracking-[0.22em] text-mutedSilver uppercase">
+                Scroll for Case Study <span className="text-crimson">↓</span>
+              </span>
+            </div>
           </div>
 
-          {/* SECTION 2: BALANCED 2x2 CASE STUDY BREAKDOWN (UNIFORM ALIGNMENT) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pt-10 border-t border-borderDark pb-10">
-            
-            {/* 01. THE PROBLEM */}
-            <div className="space-y-3 border-l-2 border-borderDark pl-5">
+          {/* SECTION 2: BALANCED CASE STUDY BREAKDOWN */}
+          <div className="border-t border-borderDark pt-14 pb-10 space-y-10">
+            {/* Row 1: Problem & Solution (Equal-height columns) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
+              {/* 01. THE PROBLEM */}
+              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
+                <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+                  THE PROBLEM
+                </div>
+                {project.problemPoints ? (
+                  <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                    {project.problemPoints.map((pt, pIdx) => (
+                      <li key={pIdx} className="flex items-start gap-2.5">
+                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                    {project.problem}
+                  </p>
+                )}
+              </div>
+
+              {/* 02. THE SOLUTION */}
+              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
+                <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
+                  THE SOLUTION
+                </div>
+                {project.solutionPoints ? (
+                  <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                    {project.solutionPoints.map((pt, sIdx) => (
+                      <li key={sIdx} className="flex items-start gap-2.5">
+                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                    {project.solution}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Row 2: Key Features & Impact & Business Value (Equal-height columns) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
+              {/* 03. KEY FEATURES */}
+              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
+                <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
+                  KEY FEATURES
+                </div>
+                <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                  {(project.features || []).map((feature, fIdx) => (
+                    <li key={fIdx} className="flex items-start gap-2.5">
+                      <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                      {renderTitledBullet(feature)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 04. IMPACT & BUSINESS VALUE */}
+              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
+                <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+                  IMPACT &amp; BUSINESS VALUE
+                </div>
+                <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
+                  {(project.businessValue || []).map((b, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-2.5">
+                      <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                      {renderTitledBullet(b)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Row 3: TECH STACK USED (Full Width) */}
+            <div className="space-y-4 border-l-2 border-borderDark pl-5">
               <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-                THE PROBLEM
+                TECH STACK USED
               </div>
-              <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                {project.problem}
-              </p>
-            </div>
-
-            {/* 02. THE SOLUTION */}
-            <div className="space-y-3 border-l-2 border-borderDark pl-5">
-              <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
-                THE SOLUTION
-              </div>
-              <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                {project.solution}
-              </p>
-            </div>
-
-            {/* 03. KEY FEATURES */}
-            <div className="space-y-3 border-l-2 border-borderDark pl-5">
-              <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
-                KEY FEATURES
-              </div>
-              <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                {(project.features || []).map((feature, fIdx) => (
-                  <li key={fIdx} className="flex items-start gap-2.5">
-                    <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                    <span>{feature}</span>
-                  </li>
+              <div className="flex flex-wrap gap-2.5">
+                {(project.fullTech || project.tech || []).map((techName, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="px-3.5 py-1.5 rounded-lg bg-surface border border-borderSubtle hover:border-crimson/55 hover:bg-crimson/[0.06] hover:text-crispWhite font-mono text-xs text-silver transition-all duration-200"
+                  >
+                    {techName}
+                  </span>
                 ))}
-              </ul>
-            </div>
-
-            {/* 04. IMPACT & BUSINESS VALUE */}
-            <div className="space-y-3 border-l-2 border-borderDark pl-5">
-              <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-                IMPACT &amp; BUSINESS VALUE
               </div>
-              <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                {(project.businessValue || []).map((b, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-2.5">
-                    <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-
           </div>
 
         </div>

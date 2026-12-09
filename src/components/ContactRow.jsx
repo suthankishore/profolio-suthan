@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, Mail, Phone, MapPin } from 'lucide-react';
+import { Copy, Check, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../data/profile';
 
 export default function ContactRow({ onShowToast }) {
@@ -77,7 +77,50 @@ export default function ContactRow({ onShowToast }) {
           </button>
         </div>
 
-        {/* Row 3: Location */}
+        {/* Row 3: LinkedIn */}
+        <div className="py-4 sm:py-5 flex items-center justify-between gap-4">
+          <div className="space-y-1 min-w-0">
+            <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
+              LINKEDIN
+            </span>
+            <div className="flex items-center gap-2.5">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-4 h-4 text-crimson shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <a
+                href={profileData.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs sm:text-sm text-crispWhite hover:text-crimson transition-colors truncate"
+              >
+                linkedin.com/in/suthankishore
+              </a>
+            </div>
+          </div>
+          <a
+            href={profileData.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open LinkedIn Profile"
+            title="Open LinkedIn Profile"
+            className="p-2 sm:p-2.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 hover:border-neutral-700 text-silver hover:text-white transition-all shrink-0 flex items-center justify-center"
+          >
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        {/* Row 4: Location */}
         <div className="py-4 sm:py-5 flex items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
@@ -91,42 +134,6 @@ export default function ContactRow({ onShowToast }) {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Social Links with Crimson Arrows */}
-      <div className="flex flex-wrap items-center gap-6 sm:gap-8 pt-6 font-mono text-xs sm:text-sm">
-        <a
-          href={profileData.github}
-          target="_blank"
-          rel="noreferrer"
-          className="text-silver hover:text-white flex items-center gap-1.5 transition-colors group"
-        >
-          <span>GitHub</span>
-          <span className="text-crimson group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-        </a>
-
-        <a
-          href={profileData.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          className="text-silver hover:text-white flex items-center gap-1.5 transition-colors group"
-        >
-          <span>LinkedIn</span>
-          <span className="text-crimson group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-        </a>
-
-        <a
-          href="#resume"
-          onClick={(e) => {
-            e.preventDefault();
-            onShowToast?.("Resume downloaded / opened!");
-            window.open('/resume.pdf', '_blank');
-          }}
-          className="text-silver hover:text-white flex items-center gap-1.5 transition-colors group"
-        >
-          <span>Download Resume</span>
-          <span className="text-crimson group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
-        </a>
       </div>
     </div>
   );

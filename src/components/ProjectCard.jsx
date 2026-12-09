@@ -165,14 +165,14 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
       onClick={handleOpen}
       className="project-card group bg-gradient-to-b from-[#121418] via-[#0E1013] to-[#0A0B0E] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer"
     >
-      {/* Top Preview: Edge-to-edge image for cards with screenshots, clean frame for others */}
+      {/* Top Preview: Edge-to-edge color image with light hover zoom */}
       {hasImage ? (
         <div className="relative w-full h-52 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
-          <div className="w-full h-full card-thumb-scale overflow-hidden">
+          <div className="w-full h-full overflow-hidden">
             <img
               src={heroImage}
               alt={project.title}
-              className="w-full h-full object-cover object-top grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out"
+              className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
             />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0E1013] via-[#0E1013]/40 to-transparent pointer-events-none" />
@@ -234,7 +234,7 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
             ))}
           </div>
 
-          <span className="px-3 py-1.5 rounded-lg bg-white/[0.04] group-hover:bg-crimson group-hover:text-crispWhite border border-white/[0.08] group-hover:border-crimson text-silver font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-sm group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
+          <span className="px-3 py-1.5 rounded-lg bg-transparent border border-transparent group-hover:bg-crimson group-hover:text-crispWhite group-hover:border-crimson text-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
             <span>Explore Live UI</span>
             <span className="group-hover:translate-x-0.5 transition-transform font-bold">→</span>
           </span>

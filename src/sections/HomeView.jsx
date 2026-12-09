@@ -164,29 +164,33 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
             Technical Skills<span className="text-crimson">.</span>
           </h2>
           <p className="font-sans text-xs sm:text-sm text-silver/70 mt-2.5 max-w-xl mx-auto">
-            Core engineering stack & production-tested technologies across frontend, backend, databases, and applied AI.
+            Core engineering stack &amp; production-tested technologies across frontend, backend, databases, and developer tools.
           </p>
         </div>
         <SkillGroup />
 
         {/* Want to know more CTA Card */}
-        <div className="mt-12 sm:mt-16 bg-[#0E0E0E] border border-borderDark/80 rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-neutral-700 transition-colors shadow-2xl">
-          <div className="max-w-2xl">
+        <div className="relative overflow-hidden mt-12 sm:mt-16 bg-[#0B0C0E] border border-crimson/35 border-l-[3px] border-l-crimson rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_0_28px_rgba(212,21,20,0.14)] hover:border-crimson/60 hover:shadow-[0_0_38px_rgba(212,21,20,0.24)] transition-all duration-300">
+          {/* Subtle Side Crimson Glow */}
+          <div className="pointer-events-none absolute -left-10 top-1/2 -translate-y-1/2 w-56 h-48 bg-crimson/15 blur-3xl rounded-full" />
+          <div className="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 w-48 h-40 bg-crimson/10 blur-3xl rounded-full" />
+
+          <div className="relative z-10 max-w-2xl">
             <h3 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight leading-snug">
               Want to know more about my background, hackathons &amp; certifications?
             </h3>
-            <p className="font-sans text-xs sm:text-sm text-silver/70 mt-2 leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-silver/75 mt-2 leading-relaxed">
               Explore my full profile, Smart India Hackathon &apos;25 milestone, and verified credentials.
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="relative z-10 shrink-0">
             <button
               onClick={onNavigateToAbout}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-black font-mono font-bold text-xs uppercase px-6 py-3.5 rounded-xl hover:bg-neutral-200 transition-all shadow-[0_2px_12px_rgba(255,255,255,0.12)] group"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-crimson hover:bg-[#b51211] active:scale-[0.99] text-white font-mono font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl border border-crimson/80 transition-all duration-300 shadow-[0_4px_24px_rgba(212,21,20,0.4)] hover:shadow-[0_6px_32px_rgba(212,21,20,0.6)] group"
             >
               <span>KNOW MORE ABOUT ME</span>
-              <span className="text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">↗</span>
+              <span className="text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform text-sm">↗</span>
             </button>
           </div>
         </div>
@@ -221,10 +225,11 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
         <div className="mt-12 text-center">
           <button
             onClick={onNavigateToProjects}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-b from-[#EDEDED] to-[#CCCCCC] hover:from-white hover:to-[#E5E5E5] text-black font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all group shadow-[0_4px_20px_rgba(255,255,255,0.12)] border border-white/50"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-surface hover:bg-crimson text-iceWhite hover:text-crispWhite font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl border border-borderBright hover:border-crimson transition-all duration-300 group shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:shadow-[0_0_28px_rgba(212,21,20,0.45)]"
           >
-            <span className="text-black font-bold">Explore All 08 Projects &amp; Active Builds</span>
-            <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
+            <span className="w-1.5 h-1.5 rounded-full bg-crimson group-hover:bg-white transition-colors shrink-0" />
+            <span>Explore All 08 Projects &amp; Active Builds</span>
+            <ArrowRight className="w-4 h-4 text-crimson group-hover:text-white group-hover:translate-x-1 transition-all" />
           </button>
         </div>
       </section>

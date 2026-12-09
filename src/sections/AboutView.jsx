@@ -10,10 +10,9 @@ import StatusPill from '../components/StatusPill';
 
 export default function AboutView({ onShowToast }) {
   const [isColor, setIsColor] = useState(false);
-  const [activeTelemetrySkill, setActiveTelemetrySkill] = useState({
-    name: 'React.js',
-    projects: ['Thatha Patti Kadai', 'V2 Cinematic Studio', 'Soleva', 'KalkiEdu', 'Fieldora']
-  });
+  const [activeTelemetrySkill, setActiveTelemetrySkill] = useState(
+    telemetrySkills[0].items[0]
+  );
 
   return (
     <div className="w-full">
@@ -145,11 +144,11 @@ export default function AboutView({ onShowToast }) {
           </div>
         </div>
 
-        {/* Categorized Rows */}
-        <div className="space-y-6">
+        {/* Categorized 2-Column Skill Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
           {telemetrySkills.map((cat, cIdx) => (
-            <div key={cIdx} className="bg-surface/90 border border-borderSubtle rounded-2xl p-6 sm:p-7">
-              <span className="font-mono text-xs text-crimson font-semibold tracking-wider block mb-4">
+            <div key={cIdx} className="bg-surface/90 border border-borderSubtle rounded-2xl p-6 sm:p-7 flex flex-col">
+              <span className="font-mono text-xs text-crimson font-semibold tracking-wider block mb-4 pb-3 border-b border-borderDark/60">
                 {cat.category}
               </span>
 
@@ -201,29 +200,33 @@ export default function AboutView({ onShowToast }) {
               </span>
             </div>
 
-            <div className="space-y-6">
+            <div className="divide-y divide-borderDark/80 border-b border-borderDark/80">
               {achievementsData.map((item) => (
                 <div
                   key={item.index}
-                  className="p-5 sm:p-6 bg-surface/90 border border-borderSubtle rounded-2xl space-y-2.5 hover:border-borderBright transition-all"
+                  className="py-6 first:pt-1 flex items-start gap-4 sm:gap-5 transition-colors hover:bg-surface/25 px-3 -mx-3 rounded-lg group"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-crimson">
+                  <span className="font-mono text-xs sm:text-sm font-bold text-mutedSilver/60 group-hover:text-crimson pt-0.5 w-6 shrink-0 transition-colors">
+                    {item.index}
+                  </span>
+
+                  <div className="flex-1 min-w-0 space-y-2">
+                    <span className="font-mono text-xs font-bold text-crimson block">
                       {item.tag}
                     </span>
+
+                    <h4 className="font-display font-bold text-base sm:text-lg text-iceWhite group-hover:text-white transition-colors">
+                      {item.title}
+                    </h4>
+
+                    <p className="font-mono text-xs text-mutedSilver">
+                      {item.institution}
+                    </p>
+
+                    <p className="font-sans text-xs sm:text-sm text-silver/90 leading-relaxed pt-1">
+                      {item.description}
+                    </p>
                   </div>
-
-                  <h4 className="font-display font-bold text-base sm:text-lg text-iceWhite">
-                    {item.title}
-                  </h4>
-
-                  <p className="font-mono text-xs text-mutedSilver">
-                    {item.institution}
-                  </p>
-
-                  <p className="font-sans text-xs sm:text-sm text-silver/90 leading-relaxed pt-1">
-                    {item.description}
-                  </p>
                 </div>
               ))}
             </div>
@@ -241,16 +244,16 @@ export default function AboutView({ onShowToast }) {
               {certificationsData.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="p-5 bg-surface/90 border border-borderSubtle rounded-2xl space-y-3 hover:border-borderBright transition-all"
+                  className="group p-5 bg-surface/90 border border-borderSubtle rounded-2xl space-y-3 hover:border-crimson/70 hover:bg-crimson/[0.04] hover:shadow-[0_0_24px_rgba(212,21,20,0.16)] transition-all duration-300"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] text-crimson uppercase tracking-wider font-semibold">
                       {cert.issuer}
                     </span>
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 group-hover:text-crimson transition-colors" />
                   </div>
 
-                  <h4 className="font-display font-semibold text-sm sm:text-base text-iceWhite">
+                  <h4 className="font-display font-semibold text-sm sm:text-base text-iceWhite group-hover:text-white transition-colors">
                     {cert.title}
                   </h4>
 
