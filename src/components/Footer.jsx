@@ -23,6 +23,7 @@ export default function Footer({ onNavigateHome, onShowToast }) {
         <div className="flex flex-col items-center md:items-start gap-3 md:justify-self-start">
           <button
             onClick={onNavigateHome || scrollToTop}
+            data-sfx-silent="true"
             className="inline-flex items-center gap-2 text-iceWhite hover:text-white font-bold tracking-wider transition-colors cursor-pointer"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-crimson crimson-pulse" />

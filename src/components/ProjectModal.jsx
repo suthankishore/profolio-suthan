@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { projectsData } from '../data/projects';
 
 // Menu items for POS Demo
 const posMenuItems = [
@@ -207,9 +208,8 @@ const renderTitledBullet = (text) => {
   );
 };
 
-export default function ProjectModal({ project, isOpen, onClose, onShowToast }) {
+export default function ProjectModal({ project, isOpen, onClose, onSelectProject, onShowToast }) {
   const normId = getNormalizedId(project);
-  const modalContainerRef = useRef(null);
 
   // Common state
   const [panelReady, setPanelReady] = useState(false);
@@ -284,15 +284,11 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
     products: initialSolevaProducts.map(p => ({ ...p }))
   });
 
-  // Reset or initialize state when project changes or modal opens
+  // Reset or initialize state when project changes or view opens
   useEffect(() => {
     if (isOpen && project) {
-      document.body.style.overflow = 'hidden';
-      if (modalContainerRef.current) {
-        modalContainerRef.current.scrollTop = 0;
-      }
       const frame = requestAnimationFrame(() => setPanelReady(true));
-      
+
       // Reset individual demo states
       if (normId === 'pos') {
         setPosState(prev => ({ ...prev, step: 1, autoPlay: true }));
@@ -313,7 +309,6 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
       };
     } else {
       setPanelReady(false);
-      document.body.style.overflow = '';
     }
   }, [isOpen, project]);
 
@@ -321,18 +316,15 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
-        handleClose();
+        onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   const handleClose = () => {
-    setPanelReady(false);
-    setTimeout(() => {
-      onClose();
-    }, 260);
+    onClose();
   };
 
   const notify = (msg) => {
@@ -593,11 +585,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setPosState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'Thatha Patti POS Auto-Demo Resumed' : 'Auto-Demo Paused — Click menu items or step pills to interact');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                posState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${posState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${posState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{posState.autoPlay ? 'AUTO-DEMO: ON • PAUSE' : 'PAUSED • RESUME DEMO'}</span>
@@ -615,11 +606,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               <button
                 key={s.num}
                 onClick={() => setPosState(p => ({ ...p, step: s.num, autoPlay: false }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  posState.step === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${posState.step === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -643,9 +633,8 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                         <button
                           key={item.id}
                           onClick={() => addPosCartItem(item.id)}
-                          className={`group overflow-hidden rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between ${
-                            inCart ? 'border-crimson bg-[#161111]' : 'border-borderDark bg-[#111111] hover:border-silver/50'
-                          }`}
+                          className={`group overflow-hidden rounded-lg border text-left transition-all cursor-pointer flex flex-col justify-between ${inCart ? 'border-crimson bg-[#161111]' : 'border-borderDark bg-[#111111] hover:border-silver/50'
+                            }`}
                         >
                           <div className={`relative h-14 w-full bg-gradient-to-br ${item.fallbackBg} overflow-hidden flex items-center justify-center`}>
                             <span className="font-mono text-[9px] tracking-widest text-silver/80 font-bold">{item.fallbackCode}</span>
@@ -734,21 +723,19 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     onClick={() => setPosState(p => ({ ...p, paymentMethod: 'CASH', autoPlay: false }))}
-                    className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${
-                      posState.paymentMethod === 'CASH'
+                    className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${posState.paymentMethod === 'CASH'
                         ? 'border-crimson bg-crimson/15 text-crispWhite'
                         : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
-                    }`}
+                      }`}
                   >
                     💵 CASH
                   </button>
                   <button
                     onClick={() => setPosState(p => ({ ...p, paymentMethod: 'UPI', autoPlay: false }))}
-                    className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${
-                      posState.paymentMethod === 'UPI'
+                    className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${posState.paymentMethod === 'UPI'
                         ? 'border-crimson bg-crimson/15 text-crispWhite'
                         : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
-                    }`}
+                      }`}
                   >
                     📲 UPI QR / VPA
                   </button>
@@ -945,11 +932,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setStudioState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'V2 Studio Auto-Film Resumed' : 'Studio Film Paused — Click any stage or page arrow to interact');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                studioState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${studioState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${studioState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{studioState.autoPlay ? 'AUTO-FILM: ON • PAUSE' : 'PAUSED • RESUME FILM'}</span>
@@ -972,11 +958,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                   autoPlay: false,
                   albumSpreadIdx: s.num === 6 ? 0 : p.albumSpreadIdx
                 }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  studioState.stage === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${studioState.stage === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -1147,9 +1132,8 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                     <button
                       key={photo.id}
                       onClick={() => toggleStudioPhotoSelect(photo.id)}
-                      className={`group relative overflow-hidden rounded-lg border text-left transition-all cursor-pointer ${
-                        photo.selected ? 'border-crimson ring-1 ring-crimson' : 'border-borderDark hover:border-silver/60'
-                      }`}
+                      className={`group relative overflow-hidden rounded-lg border text-left transition-all cursor-pointer ${photo.selected ? 'border-crimson ring-1 ring-crimson' : 'border-borderDark hover:border-silver/60'
+                        }`}
                     >
                       <div className={`relative h-20 w-full bg-gradient-to-br ${photo.fallbackBg} overflow-hidden flex items-center justify-center`}>
                         <span className="font-mono text-[9px] text-silver/70">{photo.id}</span>
@@ -1157,16 +1141,14 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                           src={photo.img}
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}
                           alt={photo.title}
-                          className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                            photo.selected ? 'brightness-100' : 'grayscale brightness-75'
-                          }`}
+                          className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${photo.selected ? 'brightness-100' : 'grayscale brightness-75'
+                            }`}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
                         <div className="absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between text-[8px]">
                           <span className="px-1.5 py-0.5 rounded bg-black/75 text-silver">{photo.tag}</span>
-                          <span className={`px-1.5 py-0.5 rounded font-bold ${
-                            photo.selected ? 'bg-crimson text-crispWhite' : 'bg-black/75 text-mutedSilver'
-                          }`}>
+                          <span className={`px-1.5 py-0.5 rounded font-bold ${photo.selected ? 'bg-crimson text-crispWhite' : 'bg-black/75 text-mutedSilver'
+                            }`}>
                             {photo.selected ? '♥ PICKED' : '+ PICK'}
                           </span>
                         </div>
@@ -1297,11 +1279,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setHoneyState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'Madhuram Honey Auto-Demo Resumed' : 'Auto-Demo Paused — Adjust bottle quantity or test checkout steps');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                honeyState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${honeyState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${honeyState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{honeyState.autoPlay ? 'AUTO-DEMO: ON • PAUSE' : 'PAUSED • RESUME DEMO'}</span>
@@ -1319,11 +1300,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               <button
                 key={s.num}
                 onClick={() => setHoneyState(p => ({ ...p, step: s.num, autoPlay: false }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  honeyState.step === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${honeyState.step === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -1544,11 +1524,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setAbcState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'ABC Verification Auto-Demo Resumed' : 'Auto-Demo Paused — Click any step or toggle Original vs Fake PDF');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                abcState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${abcState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${abcState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{abcState.autoPlay ? 'AUTO-AUDIT: ON • PAUSE' : 'PAUSED • RESUME AUDIT'}</span>
@@ -1566,11 +1545,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               <button
                 key={s.num}
                 onClick={() => setAbcState(p => ({ ...p, step: s.num, autoPlay: false }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  abcState.step === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${abcState.step === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -1617,7 +1595,7 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                     <div className="col-span-5 relative overflow-hidden p-2.5 rounded-lg border-2 border-crimson bg-obsidian flex flex-col items-center justify-center shadow-[0_0_20px_rgba(212,21,20,0.3)]">
                       <div className="laser-sweep absolute left-0 right-0 h-[2px] bg-crimson shadow-[0_0_12px_#D41514]"></div>
                       <svg className="w-14 h-14 text-crispWhite" viewBox="0 0 36 36" fill="currentColor">
-                        <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h4v4h-4V4zm0 8h4v6h-4v-6zm-6 4h4v4h-4v-4zm12 0h6v4h-6v-4zm-6 6h4v6h-4v-6zm6 4h4v6h-4v-6zm6-4h4v10h-4V22zm-12 8h6v4h-6v-4z"/>
+                        <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h4v4h-4V4zm0 8h4v6h-4v-6zm-6 4h4v4h-4v-4zm12 0h6v4h-6v-4zm-6 6h4v6h-4v-6zm6 4h4v6h-4v-6zm6-4h4v10h-4V22zm-12 8h6v4h-6v-4z" />
                       </svg>
                       <span className="text-[7px] text-crimson font-bold mt-1 tracking-widest">QR LOCKED ✓</span>
                     </div>
@@ -1724,11 +1702,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                   </div>
                   <button
                     onClick={toggleAbcTamperMode}
-                    className={`px-2.5 py-1 rounded border text-[10px] font-bold uppercase cursor-pointer transition-colors ${
-                      isFake
+                    className={`px-2.5 py-1 rounded border text-[10px] font-bold uppercase cursor-pointer transition-colors ${isFake
                         ? 'border-crimson bg-crimson/20 text-crispWhite hover:bg-crimson'
                         : 'border-emerald-500 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-600 hover:text-white'
-                    }`}
+                      }`}
                   >
                     {isFake ? 'Mode: FAKE NAME PDF (Test Original)' : 'Mode: ORIGINAL PDF (Test Fake Name)'}
                   </button>
@@ -1740,18 +1717,16 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                     <span className="text-[8px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">GREEN: UNTOUCHED ✓</span>
                   </div>
 
-                  <div className={`p-2.5 rounded border-2 transition-all ${
-                    isFake ? 'border-crimson bg-crimson/25 shadow-[0_0_16px_rgba(212,21,20,0.45)]' : 'border-emerald-500/60 bg-emerald-500/15'
-                  } flex flex-wrap items-center justify-between gap-2 text-[11px]`}>
+                  <div className={`p-2.5 rounded border-2 transition-all ${isFake ? 'border-crimson bg-crimson/25 shadow-[0_0_16px_rgba(212,21,20,0.45)]' : 'border-emerald-500/60 bg-emerald-500/15'
+                    } flex flex-wrap items-center justify-between gap-2 text-[11px]`}>
                     <div>
                       <span className="text-crispWhite">
                         CANDIDATE NAME: <strong>{isFake ? 'ARJUN V. MENON' : 'SUTHAN KISHORE'}</strong>
                       </span>
                       {isFake && <div className="text-[9px] text-crimson font-bold mt-0.5">✕ TAMPER HEATMAP ALERT: NAME ALTERED (ORIGINAL: SUTHAN KISHORE)</div>}
                     </div>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                      isFake ? 'bg-crimson text-crispWhite' : 'bg-emerald-500 text-obsidian'
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${isFake ? 'bg-crimson text-crispWhite' : 'bg-emerald-500 text-obsidian'
+                      }`}>
                       {isFake ? 'RED HEATMAP: FAKE ✕' : 'GREEN: VERIFIED ✓'}
                     </span>
                   </div>
@@ -1811,11 +1786,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setSidxState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'Sidx Portfolio Auto-Demo Resumed' : 'Auto-Demo Paused — Click any step or reel filter to interact');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                sidxState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${sidxState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${sidxState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{sidxState.autoPlay ? 'AUTO-DEMO: ON • PAUSE' : 'PAUSED • RESUME DEMO'}</span>
@@ -1833,11 +1807,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               <button
                 key={s.num}
                 onClick={() => setSidxState(p => ({ ...p, step: s.num, autoPlay: false }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  sidxState.step === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${sidxState.step === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -1944,11 +1917,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                       <button
                         key={cat}
                         onClick={() => setSidxState(p => ({ ...p, reelFilter: cat, autoPlay: false }))}
-                        className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${
-                          sidxState.reelFilter === cat
+                        className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${sidxState.reelFilter === cat
                             ? 'bg-crimson text-crispWhite font-bold'
                             : 'bg-[#111111] text-mutedSilver border border-borderDark'
-                        }`}
+                          }`}
                       >
                         {cat}
                       </button>
@@ -1964,9 +1936,8 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                         setSidxState(p => ({ ...p, activeReelId: reel.id, autoPlay: false }));
                         notify('Playing Showreel Preview in Lightbox Modal');
                       }}
-                      className={`group relative h-24 rounded-lg overflow-hidden border text-left cursor-pointer ${
-                        reel.id === activeReel.id ? 'border-crimson ring-1 ring-crimson' : 'border-borderDark'
-                      }`}
+                      className={`group relative h-24 rounded-lg overflow-hidden border text-left cursor-pointer ${reel.id === activeReel.id ? 'border-crimson ring-1 ring-crimson' : 'border-borderDark'
+                        }`}
                     >
                       <img
                         src={reel.img}
@@ -2072,11 +2043,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 setSolevaState(p => ({ ...p, autoPlay: nextPlay }));
                 notify(nextPlay ? 'Soleva Storefront Auto-Demo Resumed' : 'Auto-Demo Paused — Click sizes, wishlist hearts, or checkout steps');
               }}
-              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                solevaState.autoPlay
+              className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${solevaState.autoPlay
                   ? 'border-crimson bg-crimson/15 text-crispWhite'
                   : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-              }`}
+                }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${solevaState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
               <span>{solevaState.autoPlay ? 'AUTO-DEMO: ON • PAUSE' : 'PAUSED • RESUME DEMO'}</span>
@@ -2094,11 +2064,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
               <button
                 key={s.num}
                 onClick={() => setSolevaState(p => ({ ...p, step: s.num, autoPlay: false }))}
-                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${
-                  solevaState.step === s.num
+                className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${solevaState.step === s.num
                     ? 'bg-crimson text-crispWhite font-semibold'
                     : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
-                }`}
+                  }`}
               >
                 {s.label}
               </button>
@@ -2119,11 +2088,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                       <button
                         key={cat}
                         onClick={() => setSolevaState(p => ({ ...p, category: cat, autoPlay: false }))}
-                        className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${
-                          solevaState.category === cat
+                        className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${solevaState.category === cat
                             ? 'bg-crimson text-crispWhite font-bold'
                             : 'bg-[#111111] text-mutedSilver border border-borderDark'
-                        }`}
+                          }`}
                       >
                         {cat}
                       </button>
@@ -2145,9 +2113,8 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                         <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-crimson text-crispWhite text-[8px] font-bold">{item.off}</span>
                         <button
                           onClick={() => toggleSolevaWishlist(item.id)}
-                          className={`absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 flex items-center justify-center text-[10px] cursor-pointer ${
-                            item.wishlisted ? 'text-crimson' : 'text-silver'
-                          }`}
+                          className={`absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 flex items-center justify-center text-[10px] cursor-pointer ${item.wishlisted ? 'text-crimson' : 'text-silver'
+                            }`}
                           title="Toggle Wishlist"
                         >
                           ♥
@@ -2202,11 +2169,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                           <button
                             key={sz}
                             onClick={() => setSolevaState(p => ({ ...p, selectedSize: sz, autoPlay: false }))}
-                            className={`w-7 h-7 rounded border font-bold cursor-pointer ${
-                              solevaState.selectedSize === sz
+                            className={`w-7 h-7 rounded border font-bold cursor-pointer ${solevaState.selectedSize === sz
                                 ? 'border-crimson bg-crimson text-crispWhite'
                                 : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-                            }`}
+                              }`}
                           >
                             {sz}
                           </button>
@@ -2279,11 +2245,10 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                   </div>
                   <button
                     onClick={toggleSolevaPromo}
-                    className={`px-2 py-0.5 rounded border text-[9px] font-bold cursor-pointer ${
-                      solevaState.promoApplied
+                    className={`px-2 py-0.5 rounded border text-[9px] font-bold cursor-pointer ${solevaState.promoApplied
                         ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
                         : 'border-borderDark bg-[#111111] text-silver'
-                    }`}
+                      }`}
                   >
                     {solevaState.promoApplied ? 'SOLEVA10 APPLIED (-10%)' : 'APPLY SOLEVA10'}
                   </button>
@@ -2372,123 +2337,109 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
     return null;
   };
 
-  return (
-    <div
-      ref={modalContainerRef}
-      id="project-modal"
-      className="fixed inset-0 z-50 flex flex-col bg-obsidian overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-    >
-      {/* Backdrop */}
-      <div
-        onClick={handleClose}
-        className={`modal-backdrop fixed inset-0 bg-obsidian transition-opacity duration-300 pointer-events-none ${
-          panelReady ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
+  const currentIdx = projectsData.findIndex((p) => getNormalizedId(p) === normId);
+  const safeIdx = currentIdx >= 0 ? currentIdx : 0;
+  const prevProject = projectsData[(safeIdx - 1 + projectsData.length) % projectsData.length];
+  const nextProject = projectsData[(safeIdx + 1) % projectsData.length];
 
+  return (
+    <section
+      id="project-modal"
+      aria-labelledby="modal-title"
+      className="w-full bg-obsidian"
+    >
       {/* Full-Page Showcase Container */}
       <div
-        className={`modal-panel relative z-10 w-full min-h-screen flex flex-col bg-obsidian transition-all duration-300 ${
-          panelReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-        }`}
+        className={`modal-panel w-full flex flex-col bg-obsidian transition-all duration-300 ${panelReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          }`}
       >
         {/* Main Single-Scroll Editorial Case Study Content */}
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-12 space-y-0">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 space-y-0">
           {/* Above-the-Fold Full-Viewport Hero Wrapper */}
-          <div className="min-h-screen flex flex-col justify-between py-6 sm:py-8">
-            {/* Clean Top Navigation Bar: Top-Left Back Pill | Top-Right ESC Close */}
-            <div className="flex items-center justify-between border-b border-borderDark/70 pb-5">
+          <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-5 pb-6 sm:pt-6 sm:pb-8">
+            {/* Clean Top Navigation Bar: Top-Left Back Pill */}
+            <div className="flex items-center justify-start border-b border-borderDark/70 pb-4">
               <button
                 onClick={handleClose}
                 aria-label="Back to All Projects"
-                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg border border-borderDark hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs sm:text-[13px] font-medium text-crispWhite transition-all cursor-pointer group shadow-sm"
+                className="h-9 inline-flex items-center gap-2 px-3.5 rounded-lg border border-borderSubtle hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs font-medium text-crispWhite transition-all cursor-pointer group shadow-sm"
               >
-                <span className="text-crimson font-bold transition-transform group-hover:-translate-x-1">←</span>
+                <span className="text-crimson font-bold transition-transform group-hover:-translate-x-0.5">←</span>
                 <span>All Projects</span>
-              </button>
-
-              <button
-                onClick={handleClose}
-                aria-label="Close Project Case Study"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-borderDark hover:border-crimson bg-surface text-silver hover:text-crispWhite font-mono text-[11px] transition-colors cursor-pointer"
-              >
-                <span>ESC</span>
-                <span className="text-crimson font-bold">✕</span>
               </button>
             </div>
 
             {/* SECTION 1 (ABOVE THE FOLD): LEFT TITLE/DESC/STACK | RIGHT UI */}
             <div className="flex-1 flex items-center py-8">
               <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            
-            {/* Left: Category + Title + Desc + Core Tech Stack + Crimson Live Demo CTA (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-3.5">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase px-3 py-1 rounded-md bg-crimson/10 border border-crimson/40 text-crimson font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-                  <span>{project.categoryLabel || `${project.category || 'CLIENT WORK'} • FULL-STACK`}</span>
-                </span>
 
-                <h3 id="modal-title" className="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-crispWhite leading-tight">
-                  {project.title}
-                </h3>
-
-                <p className="font-sans text-sm sm:text-base text-silver leading-relaxed">
-                  {project.shortSummary || project.description || project.tagline}
-                </p>
-
-                {/* Core Engineering Tech Stack Pills */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {(project.tech || project.tags || []).slice(0, 4).map((t, idx) => (
-                    <span key={idx} className="font-mono text-xs text-silver px-3 py-1 rounded-md bg-surface border border-borderDark">
-                      {t}
+                {/* Left: Category + Title + Desc + Core Tech Stack + Crimson Live Demo CTA (5 cols) */}
+                <div className="lg:col-span-5 space-y-6">
+                  <div className="space-y-3.5">
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase px-3 py-1 rounded-md bg-crimson/10 border border-crimson/40 text-crimson font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+                      <span>{project.categoryLabel || `${project.category || 'CLIENT WORK'} • FULL-STACK`}</span>
                     </span>
-                  ))}
+
+                    <h3 id="modal-title" className="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-crispWhite leading-tight">
+                      {project.title}
+                    </h3>
+
+                    <p className="font-sans text-sm sm:text-base text-silver leading-relaxed">
+                      {project.shortSummary || project.description || project.tagline}
+                    </p>
+
+                    {/* Core Engineering Tech Stack Pills */}
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {(project.tech || project.tags || []).slice(0, 4).map((t, idx) => (
+                        <span key={idx} className="font-mono text-xs text-silver px-3 py-1 rounded-md bg-surface border border-borderDark">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Theme Crimson Primary Action + Chrome Silver GitHub Action */}
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-sfx-button="true"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        notify('Opening Live Production Deployment ↗');
+                        window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
+                      }}
+                      className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                    >
+                      <span>Live Demo</span>
+                      <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                    </a>
+                    <a
+                      href={project.githubUrl || 'https://github.com/suthankishore'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-sfx-button="true"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        notify('Opening GitHub Repository ↗');
+                        window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
+                      }}
+                      className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                    >
+                      <span>GitHub Code</span>
+                      <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              {/* Theme Crimson Primary Action + Chrome Silver GitHub Action */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    notify('Opening Live Production Deployment ↗');
-                    window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
-                  }}
-                  className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
-                >
-                  <span>Live Demo</span>
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                </a>
-                <a
-                  href={project.githubUrl || 'https://github.com/suthankishore'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    notify('Opening GitHub Repository ↗');
-                    window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
-                  }}
-                  className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
-                >
-                  <span>GitHub Code</span>
-                  <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right: Clean Live Interactive UI Preview Window (7 cols, Zero Extra Top Headers) */}
-            <div className="lg:col-span-7 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[580px]">
-                {renderInteractiveEngine()}
-              </div>
-            </div>
+                {/* Right: Clean Live Interactive UI Preview Window (7 cols, Zero Extra Top Headers) */}
+                <div className="lg:col-span-7 flex justify-center lg:justify-end">
+                  <div id="modal-live-stage" className="w-full max-w-[580px]">
+                    {renderInteractiveEngine()}
+                  </div>
+                </div>
 
               </div>
             </div>
@@ -2596,10 +2547,39 @@ export default function ProjectModal({ project, isOpen, onClose, onShowToast }) 
                 ))}
               </div>
             </div>
+
+            {/* Row 4: Compact Segmented Paginator Strip */}
+            {onSelectProject && (
+              <div className="pt-8 border-t border-borderDark flex items-center justify-center">
+                <div className="inline-flex items-center rounded-xl bg-surface border border-borderSubtle divide-x divide-borderDark overflow-hidden shadow-lg font-mono text-xs uppercase tracking-wider">
+                  <button
+                    onClick={() => onSelectProject(prevProject)}
+                    className="px-4 sm:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group"
+                  >
+                    <span className="text-crimson font-bold transition-transform duration-300 group-hover:-translate-x-0.5">←</span>
+                    <span>Prev</span>
+                  </button>
+
+                  <span className="px-4 py-2.5 text-[11px] tracking-[0.2em] text-mutedSilver bg-obsidian/60 select-none">
+                    <span className="text-crimson font-semibold">{String(safeIdx + 1).padStart(2, '0')}</span>
+                    {' / '}
+                    {String(projectsData.length).padStart(2, '0')}
+                  </span>
+
+                  <button
+                    onClick={() => onSelectProject(nextProject)}
+                    className="px-4 sm:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group"
+                  >
+                    <span>Next</span>
+                    <span className="text-crimson font-bold transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
         </div>
       </div>
-    </div>
+    </section>
   );
 }

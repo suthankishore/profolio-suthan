@@ -189,9 +189,6 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
       {/* Header & 2-Tab Clean Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-borderDark pb-6">
         <div className="space-y-2">
-          <div className="font-mono text-xs tracking-[0.2em] text-crimson uppercase font-semibold">
-            04 // SELECTED WORK
-          </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-iceWhite uppercase">
             Featured Projects<span className="text-crimson">.</span>
           </h1>

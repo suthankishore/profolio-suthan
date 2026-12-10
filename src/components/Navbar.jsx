@@ -2,7 +2,7 @@ import React from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { profileData } from '../data/profile';
 
-export default function Navbar({ activeView, setActiveView, onNavigate, mobileMenuOpen, setMobileMenuOpen, onShowToast }) {
+export default function Navbar({ activeView, setActiveView, onNavigate, mobileMenuOpen, setMobileMenuOpen, onCloseModal, onShowToast }) {
   const navLinks = [
     { id: 'home', label: 'Home', isView: true },
     { id: 'about', label: 'About', isView: true },
@@ -13,6 +13,7 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
 
   const handleLinkClick = (link) => {
     setMobileMenuOpen(false);
+    onCloseModal?.();
     if (link.isView) {
       setActiveView(link.id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -28,12 +29,14 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
           }
         }, 120);
       } else {
-        const el = document.getElementById(link.sectionId);
-        if (el) {
-          const yOffset = -72;
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
+        setTimeout(() => {
+          const el = document.getElementById(link.sectionId);
+          if (el) {
+            const yOffset = -72;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        }, 60);
       }
     }
   };
@@ -51,6 +54,8 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
         {/* Brand Logo */}
         <button
           onClick={() => {
+            setMobileMenuOpen(false);
+            onCloseModal?.();
             setActiveView('home');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}

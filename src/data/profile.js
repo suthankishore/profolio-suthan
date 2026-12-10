@@ -9,7 +9,7 @@ export const profileData = {
   ],
   status: "Open to Full-Time & Internships",
   bio: "Building end-to-end web applications from responsive React interfaces to robust Python backends—focused on real-world usability and clean architecture.",
-  detailedBio: "Passionate Full-Stack Developer with hands-on experience designing and building end-to-end web platforms. Specializing in Python backends (Django, Flask, FastAPI) and reactive modern frontends with React and Tailwind CSS. Proven track record of independently shipping 4 production-tested commercial client applications, integrating automated WhatsApp workflows, relational SQL architectures, and applied AI/OCR pipelines.",
+  detailedBio: "I'm Suthan K, a recent Bachelor of Technology (B.Tech) in Information Technology graduate who enjoys turning complex, manual business workflows into fast, clean web applications. Having shipped 5+ production client applications, I work across the entire stack—architecting relational schemas, secure JWT/RBAC authentication, and REST APIs in Python (Django, DRF, Flask, FastAPI) while crafting responsive, intuitive interfaces in React and Tailwind CSS.",
   location: "Nagercoil, Tamil Nadu, India",
   email: "suthankishore.dev@gmail.com",
   phone: "+91 93849 78114",

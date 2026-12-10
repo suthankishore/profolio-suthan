@@ -63,7 +63,7 @@ export default function TimelineItem() {
             </span>
 
             {/* Left-Crimson-Bordered Card Styled in Portfolio Theme */}
-            <div className="bg-surface/90 border border-borderSubtle border-l-[3.5px] border-l-crimson rounded-2xl p-6 sm:p-7 space-y-4 hover:border-borderBright hover:bg-surfaceAlt/60 transition-all duration-300 shadow-xl group">
+            <div className="bg-surface/90 border border-borderSubtle border-l-[3.5px] border-l-crimson rounded-2xl p-6 sm:p-7 space-y-4 hover:border-crimson/55 hover:border-l-crimson hover:bg-surfaceAlt/60 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_20px_rgba(212,21,20,0.14)] transition-all duration-300 shadow-xl group">
               {/* Top Header Row */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">
@@ -104,7 +104,7 @@ export default function TimelineItem() {
                 {item.techPills.map((pill, pillIdx) => (
                   <span
                     key={pillIdx}
-                    className="px-2.5 py-1 rounded bg-surfaceAlt border border-borderSubtle text-silver text-[11px] font-mono hover:text-white hover:border-borderBright transition-colors"
+                    className="px-2.5 py-1 rounded bg-surfaceAlt border border-borderSubtle text-silver text-[11px] font-mono group-hover:border-crimson/30 hover:text-white hover:border-crimson/60 transition-colors"
                   >
                     {pill}
                   </span>

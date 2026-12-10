@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Award, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { profileData } from '../data/profile';
 import { telemetrySkills } from '../data/skills';
 import { achievementsData } from '../data/achievements';
@@ -7,6 +7,7 @@ import { certificationsData } from '../data/certifications';
 import SectionHeading from '../components/SectionHeading';
 import EducationLedger from '../components/EducationLedger';
 import StatusPill from '../components/StatusPill';
+import { playClickSfx } from '../utils/sound';
 
 export default function AboutView({ onShowToast }) {
   const [isColor, setIsColor] = useState(false);
@@ -20,16 +21,16 @@ export default function AboutView({ onShowToast }) {
       {/* ========================================================== */}
       {/* PART 01 // ENGINEERING PROFILE — About Me */}
       {/* ========================================================== */}
-      <section className="py-12 lg:py-20 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="pt-12 pb-20 lg:pt-16 lg:pb-24 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionHeading
           title="About Me."
           rightElement={<StatusPill label="Open to Full-Time & Internships" />}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           {/* Left: Clean rounded portrait card */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 w-full max-w-md mx-auto lg:max-w-none">
             <div className="relative aspect-[4/5] rounded-2xl border border-borderSubtle overflow-hidden bg-surface shadow-2xl group">
               <img
                 src={profileData.avatarUrl}
@@ -62,22 +63,24 @@ export default function AboutView({ onShowToast }) {
 
           {/* Right: Headline + Bio narrative + 3 Pillars */}
           <div className="lg:col-span-8 space-y-6">
-            <h3 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-iceWhite leading-snug">
+            <h3 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-iceWhite leading-snug max-w-3xl">
               Full-Stack Web Developer engineering reliable, production-ready software from database to interface.
             </h3>
 
-            <p className="font-sans text-sm sm:text-base text-silver/90 leading-relaxed">
-              {profileData.detailedBio}
-            </p>
+            <div className="space-y-4 max-w-3xl">
+              <p className="font-sans text-sm sm:text-base text-silver/90 leading-relaxed">
+                {profileData.detailedBio}
+              </p>
 
-            <p className="font-sans text-sm sm:text-base text-silver/90 leading-relaxed">
-              I focus on creating high-speed operational systems where performance, transactional integrity, and responsive user interfaces intersect. Whether writing database migrations in PostgreSQL, architecting geofencing REST microservices in Python, or refining pixel-precise UI workflows in React and Tailwind CSS, I take pride in clean code, real-world utility, and commercial quality.
-            </p>
+              <p className="font-sans text-sm sm:text-base text-silver/90 leading-relaxed">
+                I focus on writing maintainable code and building user interfaces that solve real operational problems. I am currently looking for Full-Time and Internship opportunities where I can contribute to production software, collaborate with strong engineering teams, and grow as a developer.
+              </p>
+            </div>
 
             {/* 3 Open Hairline Engineering Pillars */}
             <div className="pt-6 border-t border-borderDark grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-borderDark border-b pb-6">
               {profileData.pillars.map((pillar) => (
-                <div key={pillar.id} className="py-3 sm:py-0 sm:px-5 first:pl-0 last:pr-0">
+                <div key={pillar.id} className="py-3 first:pt-0 last:pb-0 sm:py-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
                   <span className="font-mono text-xs text-crimson font-bold block mb-1">
                     {pillar.label}
                   </span>
@@ -87,8 +90,6 @@ export default function AboutView({ onShowToast }) {
                 </div>
               ))}
             </div>
-
-
           </div>
 
         </div>
@@ -114,8 +115,8 @@ export default function AboutView({ onShowToast }) {
       {/* ========================================================== */}
       {/* PART 03 // INTERACTIVE TELEMETRY MATRIX — Technical Skills */}
       {/* ========================================================== */}
-      <section className="py-20 lg:py-28 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="text-center mb-12 sm:mb-16">
+      <section className="py-20 lg:py-24 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="text-center mb-12 sm:mb-14">
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-iceWhite tracking-tight uppercase">
             Technical Skills<span className="text-crimson">.</span>
           </h2>
@@ -125,9 +126,9 @@ export default function AboutView({ onShowToast }) {
         </div>
 
         {/* Live Telemetry Readout Bar */}
-        <div className="p-4 bg-surfaceAlt/80 border border-borderSubtle rounded-xl mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-crimson animate-pulse-subtle" />
+        <div className="p-4 sm:px-5 bg-surfaceAlt/80 border border-borderSubtle rounded-xl mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-6 shadow-md">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="w-2 h-2 rounded-full bg-crimson animate-pulse-subtle shrink-0" />
             <span className="font-mono text-xs font-bold text-crimson uppercase tracking-wider">
               TELEMETRY READOUT:
             </span>
@@ -136,7 +137,7 @@ export default function AboutView({ onShowToast }) {
             </span>
           </div>
 
-          <div className="font-mono text-xs text-silver">
+          <div className="font-mono text-xs text-silver sm:text-right">
             <span className="text-mutedSilver mr-2">DEPLOYED IN //</span>
             <span className="text-brightSilver font-medium">
               {activeTelemetrySkill.projects.join(' • ')}
@@ -158,7 +159,10 @@ export default function AboutView({ onShowToast }) {
                   return (
                     <button
                       key={sIdx}
-                      onMouseEnter={() => setActiveTelemetrySkill(skill)}
+                      onMouseEnter={() => {
+                        setActiveTelemetrySkill(skill);
+                        playClickSfx('hover');
+                      }}
                       onClick={() => setActiveTelemetrySkill(skill)}
                       className={`px-3.5 py-1.5 rounded-xl font-mono text-xs transition-all flex items-center gap-2 ${isSelected
                         ? 'bg-crimson text-white font-semibold shadow-md shadow-crimson/20 border border-crimson'
@@ -179,9 +183,9 @@ export default function AboutView({ onShowToast }) {
       {/* ========================================================== */}
       {/* PART 04 // ACHIEVEMENTS & CERTIFICATIONS (EXCLUSIVELY IN ABOUT) */}
       {/* ========================================================== */}
-      <section className="py-20 lg:py-28 relative bg-dot-matrix-fallback border-t border-borderDark/60 overflow-hidden">
+      <section className="py-20 lg:py-24 relative bg-dot-matrix-fallback border-t border-borderDark/60 overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-          <div className="text-center mb-12 sm:mb-16">
+          <div className="text-center mb-12 sm:mb-14">
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-iceWhite tracking-tight uppercase">
               Achievements &amp; Certifications<span className="text-crimson">.</span>
             </h2>
@@ -190,94 +194,95 @@ export default function AboutView({ onShowToast }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-          {/* Left: 4 Achievements */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="border-b border-borderDark pb-3">
-              <span className="font-mono text-xs text-silver font-semibold uppercase tracking-wider">
-                COMPETITIVE HACKATHONS &amp; VENTURE IDEAS
-              </span>
-            </div>
+            {/* Left: 4 Achievements */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="border-b border-borderDark pb-3">
+                <span className="font-mono text-xs text-silver font-semibold uppercase tracking-wider">
+                  COMPETITIVE HACKATHONS &amp; VENTURE IDEAS
+                </span>
+              </div>
 
-            <div className="divide-y divide-borderDark/80 border-b border-borderDark/80">
-              {achievementsData.map((item) => (
-                <div
-                  key={item.index}
-                  className="py-6 first:pt-1 flex items-start gap-4 sm:gap-5 transition-colors hover:bg-surface/25 px-3 -mx-3 rounded-lg group"
-                >
-                  <span className="font-mono text-xs sm:text-sm font-bold text-mutedSilver/60 group-hover:text-crimson pt-0.5 w-6 shrink-0 transition-colors">
-                    {item.index}
-                  </span>
-
-                  <div className="flex-1 min-w-0 space-y-2">
-                    <span className="font-mono text-xs font-bold text-crimson block">
-                      {item.tag}
+              <div className="divide-y divide-borderDark/80 border-b border-borderDark/80">
+                {achievementsData.map((item) => (
+                  <div
+                    key={item.index}
+                    className="py-6 first:pt-0 flex items-start gap-4 sm:gap-5 transition-colors hover:bg-surface/25 px-3 -mx-3 rounded-lg group"
+                  >
+                    <span className="font-mono text-xs sm:text-sm font-bold text-mutedSilver/60 group-hover:text-crimson pt-0.5 w-6 shrink-0 transition-colors">
+                      {item.index}
                     </span>
 
-                    <h4 className="font-display font-bold text-base sm:text-lg text-iceWhite group-hover:text-white transition-colors">
-                      {item.title}
+                    <div className="flex-1 min-w-0 space-y-2">
+                      <span className="font-mono text-xs font-bold text-crimson block">
+                        {item.tag}
+                      </span>
+
+                      <h4 className="font-display font-bold text-base sm:text-lg text-iceWhite group-hover:text-white transition-colors">
+                        {item.title}
+                      </h4>
+
+                      <p className="font-mono text-xs text-mutedSilver">
+                        {item.institution}
+                      </p>
+
+                      <p className="font-sans text-xs sm:text-sm text-silver/90 leading-relaxed pt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: 3 Certifications */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="border-b border-borderDark pb-3">
+                <span className="font-mono text-xs text-silver font-semibold uppercase tracking-wider">
+                  VERIFIED CREDENTIALS &amp; CERTIFICATIONS
+                </span>
+              </div>
+
+              <div className="space-y-5">
+                {certificationsData.map((cert, idx) => (
+                  <div
+                    key={idx}
+                    className="group p-5 bg-surface/90 border border-borderSubtle rounded-2xl space-y-3 hover:border-crimson/70 hover:bg-crimson/[0.04] hover:shadow-[0_0_24px_rgba(212,21,20,0.16)] transition-all duration-300"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] text-crimson uppercase tracking-wider font-semibold">
+                        {cert.issuer}
+                      </span>
+                      <ShieldCheck className="w-4 h-4 text-emerald-400 group-hover:text-crimson transition-colors" />
+                    </div>
+
+                    <h4 className="font-display font-semibold text-sm sm:text-base text-iceWhite group-hover:text-white transition-colors">
+                      {cert.title}
                     </h4>
 
-                    <p className="font-mono text-xs text-mutedSilver">
-                      {item.institution}
+                    <p className="font-mono text-[11px] text-mutedSilver">
+                      {cert.credentialId}
                     </p>
 
-                    <p className="font-sans text-xs sm:text-sm text-silver/90 leading-relaxed pt-1">
-                      {item.description}
-                    </p>
+                    <div className="pt-2">
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-sfx-button="true"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-brightSilver hover:text-white transition-colors"
+                      >
+                        <span>Verify Certificate</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-crimson" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+
           </div>
-
-          {/* Right: 3 Certifications */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="border-b border-borderDark pb-3">
-              <span className="font-mono text-xs text-silver font-semibold uppercase tracking-wider">
-                VERIFIED CREDENTIALS &amp; CERTIFICATIONS
-              </span>
-            </div>
-
-            <div className="space-y-5">
-              {certificationsData.map((cert, idx) => (
-                <div
-                  key={idx}
-                  className="group p-5 bg-surface/90 border border-borderSubtle rounded-2xl space-y-3 hover:border-crimson/70 hover:bg-crimson/[0.04] hover:shadow-[0_0_24px_rgba(212,21,20,0.16)] transition-all duration-300"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-crimson uppercase tracking-wider font-semibold">
-                      {cert.issuer}
-                    </span>
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 group-hover:text-crimson transition-colors" />
-                  </div>
-
-                  <h4 className="font-display font-semibold text-sm sm:text-base text-iceWhite group-hover:text-white transition-colors">
-                    {cert.title}
-                  </h4>
-
-                  <p className="font-mono text-[11px] text-mutedSilver">
-                    {cert.credentialId}
-                  </p>
-
-                  <div className="pt-2">
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-brightSilver hover:text-white transition-colors"
-                    >
-                      <span>Verify Certificate</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-crimson" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-        </div>
         </div>
       </section>
 
