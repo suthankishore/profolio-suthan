@@ -17,7 +17,7 @@ export const profileData = {
   github: "https://github.com/suthankishore",
   linkedin: "https://linkedin.com/in/suthankishore",
   resumeUrl: "#resume",
-  avatarUrl: "/suthan-profile.jpg",
+  avatarUrl: `${import.meta.env.BASE_URL}suthan-profile.jpg`,
   pillars: [
     { id: "01", label: "SHIPPED WORK", desc: "04 Live Client Apps" },
     { id: "02", label: "TARGET ROLES", desc: "Python Full-Stack & Frontend" },

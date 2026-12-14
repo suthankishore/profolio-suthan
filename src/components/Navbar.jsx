@@ -44,7 +44,7 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
   const handleResumeClick = (e) => {
     e.preventDefault();
     onShowToast?.("Resume downloaded / opened in new tab");
-    window.open('/resume.pdf', '_blank');
+    window.open(`${import.meta.env.BASE_URL}resume.pdf`, '_blank');
   };
 
   return (

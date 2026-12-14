@@ -106,7 +106,7 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
                 onClick={(e) => {
                   e.preventDefault();
                   onShowToast?.("Downloading Suthan_K_Resume.pdf...");
-                  window.open('/resume.pdf', '_blank');
+                  window.open(`${import.meta.env.BASE_URL}resume.pdf`, '_blank');
                 }}
                 className="w-full sm:w-auto px-6 py-3.5 sm:px-7 sm:py-4 rounded-lg border border-borderDark hover:border-crispWhite bg-obsidian/60 backdrop-blur-sm text-crispWhite font-mono text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 cursor-pointer"
               >
