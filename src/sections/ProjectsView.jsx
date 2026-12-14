@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { projectsData } from '../data/projects';
+import Reveal from '../components/Reveal';
 import v2StudioImage from '../assets/v2-cinematic-studio.jpg';
 import thathaPattiKadaiImg from '../assets/thatha-patti-kadai-pos.jpg';
 import madhuramHoneyImg from '../assets/madhuram-honey.jpg';
@@ -185,7 +186,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
     : projectsData.filter((p) => p.type === 'client');
 
   return (
-    <main className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 space-y-16">
+    <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-20 space-y-12 sm:space-y-16">
       {/* Header & 2-Tab Clean Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-borderDark pb-6">
         <div className="space-y-2">
@@ -223,12 +224,12 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
 
       {/* Primary 2-Column Project Cards Grid */}
       <div id="projects-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-        {filteredProjects.map((project) => (
-          <article
-            key={project.id}
-            onClick={() => handleOpen(project)}
-            className="project-card group rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#121418] via-[#0E1013] to-[#0A0B0E] overflow-hidden flex flex-col justify-between cursor-pointer"
-          >
+        {filteredProjects.map((project, idx) => (
+          <Reveal key={`${activeFilter}-${project.id}`} delay={(idx % 2) * 45} className="h-full">
+            <article
+              onClick={() => handleOpen(project)}
+              className="project-card h-full group rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#121418] via-[#0E1013] to-[#0A0B0E] overflow-hidden flex flex-col justify-between cursor-pointer"
+            >
             {/* Top Image Preview Frame */}
             {projectHeroImages[project.id] ? (
               <div className="relative w-full h-52 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
@@ -276,11 +277,11 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                   </span>
                 </div>
 
-                <h3 className="font-sans font-bold text-lg sm:text-xl text-crispWhite group-hover:text-crimson transition-colors leading-snug line-clamp-2 min-h-[3rem] sm:min-h-[3.25rem] flex items-start">
+                <h3 className="font-sans font-bold text-lg sm:text-xl text-crispWhite group-hover:text-crimson transition-colors leading-snug line-clamp-2 sm:min-h-[3.25rem] flex items-start">
                   {project.title}
                 </h3>
 
-                <p className="font-sans text-xs sm:text-sm text-silver/80 leading-relaxed line-clamp-2 min-h-[2.5rem]">
+                <p className="font-sans text-xs sm:text-sm text-silver/80 leading-relaxed line-clamp-2 sm:min-h-[2.5rem]">
                   {project.shortSummary}
                 </p>
               </div>
@@ -296,13 +297,14 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                     </span>
                   ))}
                 </div>
-                <span className="px-3.5 py-1.5 rounded-lg bg-crimson group-hover:bg-[#e01b1a] text-crispWhite border border-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-[0_2px_12px_rgba(212,21,20,0.28)] group-hover:shadow-[0_0_20px_rgba(212,21,20,0.55)] shrink-0">
+                <span className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 rounded-lg bg-crimson group-hover:bg-[#e01b1a] text-crispWhite border border-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-[0_2px_12px_rgba(212,21,20,0.28)] group-hover:shadow-[0_0_20px_rgba(212,21,20,0.55)] shrink-0">
                   <span>Explore Live UI</span>
                   <span className="group-hover:translate-x-1 group-hover:scale-110 transition-transform duration-300 font-bold">→</span>
                 </span>
               </div>
             </div>
           </article>
+          </Reveal>
         ))}
       </div>
 
@@ -310,23 +312,26 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
       {/* STANDALONE ACTIVE BUILDS SECTION (07 KALKIEDU & 08 FIELDORA)        */}
       {/* =================================================================== */}
       <section id="active-builds-section" ref={activeBuildsRef} className="space-y-8 pt-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderDark pb-5">
-          <div>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-iceWhite uppercase">
-              Active Builds<span className="text-crimson">.</span>
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderDark pb-5">
+            <div>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-iceWhite uppercase">
+                Active Builds<span className="text-crimson">.</span>
+              </h2>
+            </div>
 
-          <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-            <span className="w-2 h-2 rounded-full bg-crimson crimson-pulse"></span>
-            <span>CURRENTLY IN DEVELOPMENT</span>
+            <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+              <span className="w-2 h-2 rounded-full bg-crimson crimson-pulse"></span>
+              <span>CURRENTLY IN DEVELOPMENT</span>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           
           {/* 07 // KalkiEdu */}
-          <article className="rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
+          <Reveal delay={30} className="h-full">
+          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-crimson font-bold">07 // EDTECH &amp; AI</span>
@@ -354,34 +359,36 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
 
               {/* Clean 3-Row Scannable Milestone List */}
               <div className="divide-y divide-borderDark/70 border-t border-b border-borderDark/70 text-xs sm:text-sm">
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
                   <span className="text-silver">Public Portal &amp; <strong className="text-crispWhite font-medium">RAG Chatbot</strong> (Vector DB + FastAPI <code className="text-crimson font-mono">/chat</code> + Gemini)</span>
                 </div>
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crimson pt-0.5">⚡ NOW</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-crimson pt-0.5">⚡ NOW</span>
                   <span className="text-silver"><strong className="text-crispWhite font-medium">4-Role ERP</strong> (Admin, Teachers, Students, Parents) for Attendance, Fees &amp; Marks</span>
                 </div>
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-mutedSilver pt-0.5">→ NEXT</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-mutedSilver pt-0.5">→ NEXT</span>
                   <span className="text-mutedSilver">Voice &amp; Chat <strong className="text-silver font-medium">AI Admin Agent</strong> + automated fee &amp; attendance alerts</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">React</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">FastAPI</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">PostgreSQL</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">RAG / Vector DB</span>
+              <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5">
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">React</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">FastAPI</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">PostgreSQL</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">RAG / Vector DB</span>
               </div>
-              <span className="font-mono text-[10px] text-mutedSilver uppercase">RBAC ERP</span>
+              <span className="hidden sm:inline font-mono text-[10px] text-mutedSilver uppercase">RBAC ERP</span>
             </div>
           </article>
+          </Reveal>
 
           {/* 08 // Fieldora */}
-          <article className="rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
+          <Reveal delay={60} className="h-full">
+          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="text-crimson font-bold">08 // FIELD OPERATIONS</span>
@@ -409,34 +416,35 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
 
               {/* Clean 3-Row Scannable Milestone List */}
               <div className="divide-y divide-borderDark/70 border-t border-b border-borderDark/70 text-xs sm:text-sm">
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-crispWhite pt-0.5">✓ DONE</span>
                   <span className="text-silver"><strong className="text-crispWhite font-medium">3-Portal Workflow</strong> (Customer, Admin, Technician) + 7-stage status timeline</span>
                 </div>
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-crimson pt-0.5">⚡ NOW</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-crimson pt-0.5">⚡ NOW</span>
                   <span className="text-silver">Skill/area technician matching, <strong className="text-crispWhite font-medium">Chart.js</strong> analytics &amp; EmailJS alerts</span>
                 </div>
-                <div className="py-2.5 flex items-start gap-3">
-                  <span className="shrink-0 w-16 font-mono text-[10px] font-bold text-mutedSilver pt-0.5">→ NEXT</span>
+                <div className="py-2.5 flex items-start gap-2.5 sm:gap-3">
+                  <span className="shrink-0 w-14 sm:w-16 font-mono text-[10px] font-bold text-mutedSilver pt-0.5">→ NEXT</span>
                   <span className="text-mutedSilver"><strong className="text-silver font-medium">Live GPS Technician Map</strong>, route directions, ETA &amp; service reports</span>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">React</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">REST APIs</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">Chart.js</span>
-                <span className="font-mono text-[10px] text-silver px-2.5 py-1 rounded bg-obsidian border border-borderDark">Maps &amp; GPS</span>
+              <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5">
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">React</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">REST APIs</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">Chart.js</span>
+                <span className="font-mono text-[9px] sm:text-[10px] text-silver px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded bg-obsidian border border-borderDark whitespace-nowrap">Maps &amp; GPS</span>
               </div>
-              <span className="font-mono text-[10px] text-mutedSilver uppercase">3-PORTAL APP</span>
+              <span className="hidden sm:inline font-mono text-[10px] text-mutedSilver uppercase">3-PORTAL APP</span>
             </div>
           </article>
+          </Reveal>
 
         </div>
       </section>
-    </main>
+    </div>
   );
 }

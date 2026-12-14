@@ -5,6 +5,7 @@ export default function TimelineItem() {
   const containerRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0.25);
   const [activeNodes, setActiveNodes] = useState([true, false, false]);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,7 +35,7 @@ export default function TimelineItem() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative pl-9 sm:pl-12 space-y-8">
+    <div ref={containerRef} className="relative pl-8 sm:pl-12 space-y-6 sm:space-y-8">
       {/* Base Continuous 1.5px Vertical Line with Scroll Crimson Progress Beam */}
       <div className="absolute left-[11px] sm:left-[15px] top-6 bottom-6 w-[1.5px] bg-[#262626] overflow-hidden">
         <div
@@ -45,11 +46,17 @@ export default function TimelineItem() {
 
       {experienceData.map((item, idx) => {
         const isActive = activeNodes[idx];
+        const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
         return (
-          <article key={item.id || idx} className="relative">
+          <article
+            key={item.id || idx}
+            onMouseEnter={() => setHoveredIdx(idx)}
+            onMouseLeave={() => setHoveredIdx(null)}
+            className={`relative transition-opacity duration-300 ${isDimmed ? 'opacity-60' : 'opacity-100'}`}
+          >
             {/* Glowing Red Target Node on Left Rail */}
             <span
-              className={`timeline-node-outer absolute -left-9 sm:-left-12 top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+              className={`timeline-node-outer absolute -left-8 sm:-left-12 top-5 sm:top-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                 isActive
                   ? 'bg-crimson/30 border border-crimson shadow-[0_0_16px_rgba(212,21,20,0.65)] scale-105'
                   : 'bg-crimson/15 border border-crimson/50'
@@ -63,16 +70,16 @@ export default function TimelineItem() {
             </span>
 
             {/* Left-Crimson-Bordered Card Styled in Portfolio Theme */}
-            <div className="bg-surface/90 border border-borderSubtle border-l-[3.5px] border-l-crimson rounded-2xl p-6 sm:p-7 space-y-4 hover:border-crimson/55 hover:border-l-crimson hover:bg-surfaceAlt/60 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_20px_rgba(212,21,20,0.14)] transition-all duration-300 shadow-xl group">
+            <div className="bg-surface/90 border border-borderSubtle border-l-[3.5px] border-l-crimson rounded-2xl p-5 sm:p-7 space-y-4 hover:-translate-y-0.5 hover:border-crimson/55 hover:border-l-crimson hover:bg-surfaceAlt/60 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6),0_0_20px_rgba(212,21,20,0.14)] transition-all duration-300 shadow-xl group">
               {/* Top Header Row */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">
                   <h3 className="font-display font-bold text-lg sm:text-xl text-iceWhite group-hover:text-white transition-colors leading-snug">
                     {item.role}
                   </h3>
-                  <div className="font-mono text-xs text-mutedSilver flex flex-wrap items-center gap-2 mt-1">
+                  <div className="font-mono text-xs text-mutedSilver flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-2 mt-1">
                     <span className="text-silver font-semibold">{item.company}</span>
-                    <span className="text-borderDark">•</span>
+                    <span className="hidden sm:inline text-borderDark">•</span>
                     <span className="uppercase tracking-wider">{item.location}</span>
                   </div>
                 </div>
@@ -89,7 +96,7 @@ export default function TimelineItem() {
               </div>
 
               {/* Clean Concise Bullet Points */}
-              <ul className="space-y-2.5 pt-1 font-sans text-xs sm:text-sm text-silver/85 leading-relaxed">
+              <ul className="space-y-2.5 pt-1 font-sans text-xs sm:text-sm text-silver/85 group-hover:text-iceWhite leading-relaxed transition-colors duration-300">
                 {item.points.map((pt, pIdx) => (
                   <li key={pIdx} className="flex items-start gap-2.5">
                     <span className="text-crimson font-mono text-xs mt-0.5 shrink-0 font-bold">›</span>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { projectsData } from '../data/projects';
+import Reveal from './Reveal';
 
 // Menu items for POS Demo
 const posMenuItems = [
@@ -1051,18 +1052,18 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <span className="text-[10px] text-silver">{paidPercent}% SETTLED</span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-lg border border-borderDark bg-[#111111]">
-                    <div className="text-[9px] text-mutedSilver uppercase">TOTAL PACKAGE</div>
-                    <div className="text-sm sm:text-base font-bold text-crispWhite mt-1">₹{studioState.totalAmount.toLocaleString('en-IN')}</div>
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                  <div className="p-2 sm:p-3 rounded-lg border border-borderDark bg-[#111111]">
+                    <div className="text-[8px] sm:text-[9px] text-mutedSilver uppercase">TOTAL PACKAGE</div>
+                    <div className="text-xs sm:text-base font-bold text-crispWhite mt-1">₹{studioState.totalAmount.toLocaleString('en-IN')}</div>
                   </div>
-                  <div className="p-3 rounded-lg border border-borderDark bg-[#111111]">
-                    <div className="text-[9px] text-silver uppercase">ADVANCE PAID</div>
-                    <div className="text-sm sm:text-base font-bold text-crispWhite mt-1">₹{studioState.advancePaid.toLocaleString('en-IN')}</div>
+                  <div className="p-2 sm:p-3 rounded-lg border border-borderDark bg-[#111111]">
+                    <div className="text-[8px] sm:text-[9px] text-silver uppercase">ADVANCE PAID</div>
+                    <div className="text-xs sm:text-base font-bold text-crispWhite mt-1">₹{studioState.advancePaid.toLocaleString('en-IN')}</div>
                   </div>
-                  <div className="p-3 rounded-lg border border-crimson bg-[#161111]">
-                    <div className="text-[9px] text-crimson uppercase">BALANCE DUE</div>
-                    <div className="text-sm sm:text-base font-bold text-crispWhite mt-1">₹{balanceDue.toLocaleString('en-IN')}</div>
+                  <div className="p-2 sm:p-3 rounded-lg border border-crimson bg-[#161111]">
+                    <div className="text-[8px] sm:text-[9px] text-crimson uppercase">BALANCE DUE</div>
+                    <div className="text-xs sm:text-base font-bold text-crispWhite mt-1">₹{balanceDue.toLocaleString('en-IN')}</div>
                   </div>
                 </div>
 
@@ -1127,7 +1128,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <span className="px-2 py-0.5 rounded bg-crimson text-crispWhite text-[10px] font-bold">{selectedCount} SELECTED</span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {studioState.photos.map(photo => (
                     <button
                       key={photo.id}
@@ -1323,7 +1324,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </div>
 
                 <div className="grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-borderDark bg-[#111111]">
-                  <div className="col-span-5 relative h-28 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br from-amber-900 via-yellow-950 to-black flex items-center justify-center">
+                  <div className="col-span-12 sm:col-span-5 relative h-28 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br from-amber-900 via-yellow-950 to-black flex items-center justify-center">
                     <span className="font-mono text-[9px] text-amber-300 font-bold text-center px-1">750ML RAW HONEY</span>
                     <img
                       src="https://images.pexels.com/photos/33260/honey-sweet-syrup-organic.jpg?auto=compress&cs=tinysrgb&w=600"
@@ -1336,7 +1337,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     </span>
                   </div>
 
-                  <div className="col-span-7 space-y-2">
+                  <div className="col-span-12 sm:col-span-7 space-y-2">
                     <div className="font-sans font-bold text-xs text-crispWhite leading-snug">
                       Unheated, Unadulterated Forest Honey in Sterilized 750ml Glass Jars
                     </div>
@@ -1353,7 +1354,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   </div>
                 </div>
 
-                <div className="grid grid-cols-5 gap-1.5 text-center text-[9px]">
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 text-center text-[9px]">
                   <div className="p-1.5 rounded bg-[#111111] border border-borderDark">
                     <div className="text-crimson font-bold">01</div>
                     <div className="text-crispWhite mt-0.5 truncate">Sourcing</div>
@@ -1389,7 +1390,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </div>
 
                 <div className="p-3 rounded-xl border border-borderDark bg-[#111111] grid grid-cols-12 gap-3 items-center">
-                  <div className="col-span-4 relative h-24 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br from-amber-900 via-yellow-950 to-black flex items-center justify-center">
+                  <div className="col-span-12 sm:col-span-4 relative h-24 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br from-amber-900 via-yellow-950 to-black flex items-center justify-center">
                     <span className="font-mono text-[9px] text-amber-300 font-bold">750ML JAR</span>
                     <img
                       src="https://images.pexels.com/photos/33260/honey-sweet-syrup-organic.jpg?auto=compress&cs=tinysrgb&w=500"
@@ -1399,7 +1400,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     />
                   </div>
 
-                  <div className="col-span-8 flex flex-wrap items-center justify-between gap-2">
+                  <div className="col-span-12 sm:col-span-8 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="text-[9px] text-mutedSilver">750 ML STERILIZED GLASS</div>
                       <div className="text-xs text-silver mt-0.5">₹650 × <span className="text-crispWhite font-bold">{honeyState.qty} Bottles</span></div>
@@ -1433,7 +1434,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <span className="text-[10px] text-silver">750ML × {honeyState.qty}</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[10px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px]">
                   <div className="p-2 rounded bg-[#111111] border border-borderDark">
                     <span className="text-mutedSilver block text-[9px]">FULL NAME *</span>
                     <span className="text-crispWhite font-semibold">{honeyState.customerName}</span>
@@ -1669,7 +1670,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     <span className="text-crimson font-bold">COMPARING TEXT...</span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-1.5 border-t border-borderDark">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1.5 border-t border-borderDark">
                     <div className="p-2 rounded bg-obsidian border border-emerald-700/50">
                       <div className="text-[9px] text-emerald-400">ORIGINAL (BLOCKCHAIN)</div>
                       <div className="text-crispWhite font-semibold mt-0.5">Name: SUTHAN KISHORE</div>
@@ -1840,7 +1841,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   </div>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2 text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="p-2.5 rounded-lg border border-borderDark bg-[#111111]">
                     <div className="text-sm font-bold text-crispWhite">4+</div>
                     <div className="text-[8px] text-mutedSilver mt-0.5">YEARS EXP</div>
@@ -1884,7 +1885,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   </div>
                 </div>
 
-                <div className="grid grid-cols-4 gap-2 text-[9px] text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[9px] text-center">
                   <div className="p-2 rounded bg-[#111111] border border-borderDark">
                     <div className="text-crispWhite font-bold">Pr</div>
                     <div className="text-mutedSilver truncate mt-0.5">Premiere Pro</div>
@@ -1928,7 +1929,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {filteredReels.map(reel => (
                     <button
                       key={reel.id}
@@ -2099,7 +2100,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {visibleList.map(item => (
                     <div key={item.id} className="rounded-lg border border-borderDark bg-[#111111] overflow-hidden flex flex-col justify-between">
                       <div className={`relative h-20 w-full bg-gradient-to-br ${item.fallbackBg} flex items-center justify-center`}>
@@ -2151,7 +2152,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </div>
 
                 <div className="grid grid-cols-12 gap-3 items-center p-3 rounded-xl border border-borderDark bg-[#111111]">
-                  <div className={`col-span-4 relative h-28 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br ${activeProd.fallbackBg} flex items-center justify-center`}>
+                  <div className={`col-span-12 sm:col-span-4 relative h-28 rounded-lg overflow-hidden border border-borderDark bg-gradient-to-br ${activeProd.fallbackBg} flex items-center justify-center`}>
                     <span className="text-[9px] text-silver/70">{activeProd.cat}</span>
                     <img
                       src={activeProd.img}
@@ -2161,7 +2162,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     />
                   </div>
 
-                  <div className="col-span-8 space-y-2.5 text-[10px]">
+                  <div className="col-span-12 sm:col-span-8 space-y-2.5 text-[10px]">
                     <div>
                       <span className="text-mutedSilver block text-[9px] mb-1">SELECT SIZE (UK / INDIA) *</span>
                       <div className="flex items-center gap-1.5">
@@ -2210,7 +2211,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </div>
 
                 <div className="grid grid-cols-12 gap-2.5 text-[10px]">
-                  <div className="col-span-5 p-2.5 rounded-lg bg-[#111111] border border-borderDark space-y-1.5">
+                  <div className="col-span-12 sm:col-span-5 p-2.5 rounded-lg bg-[#111111] border border-borderDark space-y-1.5">
                     <div className="px-2 py-1 rounded bg-crimson text-crispWhite font-semibold">👤 Profile Info</div>
                     <div className="px-2 py-1 rounded bg-obsidian text-silver">📍 Saved Addresses</div>
                     <div className="px-2 py-1 rounded bg-obsidian text-silver flex justify-between">
@@ -2220,7 +2221,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     <div className="px-2 py-1 rounded bg-obsidian text-silver">📦 My Orders (03)</div>
                   </div>
 
-                  <div className="col-span-7 p-3 rounded-lg bg-[#111111] border border-borderDark space-y-1.5">
+                  <div className="col-span-12 sm:col-span-7 p-3 rounded-lg bg-[#111111] border border-borderDark space-y-1.5">
                     <div className="text-[9px] text-mutedSilver">VERIFIED CUSTOMER DETAILS</div>
                     <div className="text-crispWhite font-semibold">Name: {solevaState.loggedInUser}</div>
                     <div className="text-silver">Email: suthan@soleva.com</div>
@@ -2302,7 +2303,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </div>
 
                 <div className="p-3 rounded-xl border border-borderDark bg-[#111111] space-y-3">
-                  <div className="grid grid-cols-4 gap-1.5 text-center text-[9px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center text-[9px]">
                     <div className="p-2 rounded bg-crimson text-crispWhite font-bold">1. Confirmed ✓</div>
                     <div className="p-2 rounded bg-obsidian border border-borderDark text-silver">2. Packed</div>
                     <div className="p-2 rounded bg-obsidian border border-borderDark text-mutedSilver">3. Shipped</div>
@@ -2381,7 +2382,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                       <span>{project.categoryLabel || `${project.category || 'CLIENT WORK'} • FULL-STACK`}</span>
                     </span>
 
-                    <h3 id="modal-title" className="font-sans font-bold text-3xl sm:text-4xl tracking-tight text-crispWhite leading-tight">
+                    <h3 id="modal-title" className="font-sans font-bold text-2xl sm:text-4xl tracking-tight text-crispWhite leading-tight">
                       {project.title}
                     </h3>
 
@@ -2411,7 +2412,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                         notify('Opening Live Production Deployment ↗');
                         window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
                       }}
-                      className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                      className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
                     >
                       <span>Live Demo</span>
                       <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -2426,7 +2427,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                         notify('Opening GitHub Repository ↗');
                         window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
                       }}
-                      className="group flex-1 min-w-[150px] inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                      className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
                     >
                       <span>GitHub Code</span>
                       <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -2454,6 +2455,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           {/* SECTION 2: BALANCED CASE STUDY BREAKDOWN */}
           <div className="border-t border-borderDark pt-14 pb-10 space-y-10">
             {/* Row 1: Problem & Solution (Equal-height columns) */}
+            <Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
               {/* 01. THE PROBLEM */}
               <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
@@ -2497,8 +2499,10 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 )}
               </div>
             </div>
+            </Reveal>
 
             {/* Row 2: Key Features & Impact & Business Value (Equal-height columns) */}
+            <Reveal delay={35}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
               {/* 03. KEY FEATURES */}
               <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
@@ -2530,8 +2534,10 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 </ul>
               </div>
             </div>
+            </Reveal>
 
             {/* Row 3: TECH STACK USED (Full Width) */}
+            <Reveal delay={45}>
             <div className="space-y-4 border-l-2 border-borderDark pl-5">
               <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
                 TECH STACK USED
@@ -2547,6 +2553,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 ))}
               </div>
             </div>
+            </Reveal>
 
             {/* Row 4: Compact Segmented Paginator Strip */}
             {onSelectProject && (

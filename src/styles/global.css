@@ -107,7 +107,7 @@
 @media (max-width: 640px) {
   .morph-wrapper {
     height: auto;
-    min-height: 2.5em;
+    min-height: 2.8em;
   }
   .morph-role {
     white-space: normal;
@@ -260,4 +260,45 @@
 .animate-qr-zoom {
   transform-origin: bottom right;
   animation: qrCameraZoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth View Transition */
+@keyframes viewFadeEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewFadeEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-view-enter,
+  .animate-step,
+  .animate-receipt,
+  .animate-album-flip,
+  .animate-qr-zoom,
+  .crimson-pulse,
+  .laser-sweep,
+  .virtual-cursor,
+  .build-progress-fill::after {
+    animation: none !important;
+  }
+
+  .morph-role,
+  .project-card,
+  .card-thumb-scale {
+    transition: none !important;
+  }
 }

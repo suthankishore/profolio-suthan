@@ -1,11 +1,15 @@
 import React from 'react';
 
-export default function SectionHeading({ index, eyebrow, title, subtitle, rightElement }) {
+export default function SectionHeading({ index, eyebrow, title, subtitle, rightElement, centerOnMobile = false }) {
   const hasDot = typeof title === 'string' && title.endsWith('.');
   const displayTitle = hasDot ? title.slice(0, -1) : title;
 
   return (
-    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 sm:mb-12 border-b border-borderDark/60 pb-5">
+    <div
+      className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 sm:mb-12 border-b border-borderDark/60 pb-5 ${
+        centerOnMobile ? 'items-center text-center md:text-left' : ''
+      }`}
+    >
       <div>
         {(index || eyebrow) && (
           <div className="flex items-center gap-2 mb-2">

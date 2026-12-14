@@ -124,11 +124,16 @@ export default function HeroMatrixCanvas() {
     resizeCanvas();
     for (let i = 0; i < 4; i++) spawnPulse();
 
-    let animationFrameId;
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let isInView = true;
+    let isTabVisible = !document.hidden;
+    let animationFrameId = null;
     let time = 0;
 
-    const render = () => {
-      time += 0.025;
+    const render = (scheduleNext = true) => {
+      if (!prefersReducedMotion) {
+        time += 0.025;
+      }
 
       // Smooth pointer interpolation
       if (pointer.active) {
@@ -290,10 +295,51 @@ export default function HeroMatrixCanvas() {
         }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (scheduleNext && !prefersReducedMotion && isInView && isTabVisible) {
+        animationFrameId = requestAnimationFrame(() => render(true));
+      } else {
+        animationFrameId = null;
+      }
     };
 
-    render();
+    const syncAnimationState = () => {
+      if (prefersReducedMotion) return;
+      if (isInView && isTabVisible) {
+        if (!animationFrameId) {
+          animationFrameId = requestAnimationFrame(() => render(true));
+        }
+      } else if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      syncAnimationState();
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    let observer = null;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            isInView = entry.isIntersecting;
+          }
+          syncAnimationState();
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(canvas.parentElement || canvas);
+    }
+
+    if (prefersReducedMotion) {
+      render(false);
+    } else {
+      syncAnimationState();
+    }
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
@@ -302,7 +348,9 @@ export default function HeroMatrixCanvas() {
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchend', handleTouchEnd);
       window.removeEventListener('click', handleClick);
-      cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (observer) observer.disconnect();
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 

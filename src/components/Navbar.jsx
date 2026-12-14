@@ -103,7 +103,7 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-mutedSilver hover:text-white focus:outline-none"
+          className="md:hidden p-2.5 -mr-2 text-mutedSilver hover:text-white focus:outline-none"
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -112,15 +112,15 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface/98 backdrop-blur-xl border-b border-borderSubtle px-6 py-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="flex flex-col space-y-3">
+        <div className="md:hidden bg-[#0D0F12] border-b border-borderSubtle px-5 py-5 space-y-4 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-2xl">
+          <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const isActive = link.isView && activeView === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleLinkClick(link)}
-                  className={`text-left font-mono text-sm uppercase tracking-wider py-2 flex items-center justify-between border-b border-borderDark ${
+                  className={`text-left font-mono text-sm uppercase tracking-wider min-h-[44px] py-2.5 flex items-center justify-between border-b border-borderDark ${
                     isActive ? 'text-white font-semibold' : 'text-silver'
                   }`}
                 >
@@ -130,11 +130,11 @@ export default function Navbar({ activeView, setActiveView, onNavigate, mobileMe
               );
             })}
           </div>
-          <div className="pt-2">
+          <div className="pt-1">
             <a
               href="#resume"
               onClick={handleResumeClick}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-mono uppercase tracking-wider text-white bg-surfaceAlt border border-borderSubtle rounded-lg hover:border-brightSilver"
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 text-xs font-mono uppercase tracking-wider text-white bg-surfaceAlt border border-borderSubtle rounded-lg hover:border-brightSilver"
             >
               <span>Download Resume</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-crimson" />

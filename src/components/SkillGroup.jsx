@@ -1,5 +1,6 @@
 import React from 'react';
 import { bentoSkills } from '../data/skills';
+import Reveal from './Reveal';
 
 function TechLogo({ name }) {
   const cls = 'w-[17px] h-[17px] shrink-0 text-silver/85 group-hover:text-brightSilver group-hover/item:text-crimson transition-all duration-300 group-hover/item:scale-110';
@@ -188,35 +189,36 @@ export default function SkillGroup() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
       {bentoSkills.map((bento, idx) => (
-        <div
-          key={idx}
-          className="relative bg-surface/85 border border-borderSubtle/80 rounded-2xl p-6 sm:p-7 flex flex-col transition-all duration-300 hover:border-crimson/45 hover:bg-surfaceAlt/70 hover:shadow-[0_12px_36px_rgba(0,0,0,0.55),0_0_24px_rgba(212,21,20,0.08)] group h-full"
-        >
-          {/* Category Title & Subtitle */}
-          <div className="mb-5 pb-4 border-b border-borderDark/70">
-            <h3 className="font-display font-bold text-lg sm:text-xl text-crimson tracking-tight transition-colors">
-              {bento.category}
-            </h3>
-            <p className="font-sans text-xs text-silver/70 mt-1 tracking-wide">
-              {bento.subtitle}
-            </p>
-          </div>
+        <Reveal key={idx} delay={idx * 40} className="h-full">
+          <div
+            className="relative bg-surface/85 border border-borderSubtle/80 rounded-2xl p-6 sm:p-7 flex flex-col transition-all duration-300 hover:border-crimson/45 hover:bg-surfaceAlt/70 hover:shadow-[0_12px_36px_rgba(0,0,0,0.55),0_0_24px_rgba(212,21,20,0.08)] group h-full"
+          >
+            {/* Category Title & Subtitle */}
+            <div className="mb-5 pb-4 border-b border-borderDark/70">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-crimson tracking-tight transition-colors">
+                {bento.category}
+              </h3>
+              <p className="font-sans text-xs text-silver/70 mt-1 tracking-wide">
+                {bento.subtitle}
+              </p>
+            </div>
 
-          {/* Skill items list with vector tech logos & premium crimson hover */}
-          <ul className="space-y-2 flex-1">
-            {bento.skills.map((skill, sIdx) => (
-              <li
-                key={sIdx}
-                className="group/item relative font-mono text-xs sm:text-[13px] text-silver/90 flex items-center gap-3 px-2.5 py-2 -mx-2 rounded-xl border border-transparent bg-white/[0.015] hover:bg-crimson/[0.09] hover:border-crimson/40 hover:text-crispWhite hover:shadow-[0_0_18px_rgba(212,21,20,0.22)] hover:translate-x-1 transition-all duration-300 cursor-default"
-              >
-                <span className="w-7 h-7 rounded-lg bg-obsidian/90 border border-borderDark/90 group-hover/item:border-crimson/55 group-hover/item:bg-crimson/15 group-hover/item:shadow-[0_0_12px_rgba(212,21,20,0.35)] flex items-center justify-center shrink-0 transition-all duration-300">
-                  <TechLogo name={skill} />
-                </span>
-                <span className="truncate font-medium tracking-tight">{skill}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+            {/* Skill items list with vector tech logos & premium crimson hover */}
+            <ul className="space-y-2 flex-1">
+              {bento.skills.map((skill, sIdx) => (
+                <li
+                  key={sIdx}
+                  className="group/item relative font-mono text-xs sm:text-[13px] text-silver/90 flex items-center gap-3 px-2.5 py-2 -mx-2 rounded-xl border border-transparent bg-white/[0.015] hover:bg-crimson/[0.09] hover:border-crimson/40 hover:text-crispWhite hover:shadow-[0_0_18px_rgba(212,21,20,0.22)] hover:translate-x-1 transition-all duration-300 cursor-default"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-obsidian/90 border border-borderDark/90 group-hover/item:border-crimson/55 group-hover/item:bg-crimson/15 group-hover/item:shadow-[0_0_12px_rgba(212,21,20,0.35)] flex items-center justify-center shrink-0 transition-all duration-300">
+                    <TechLogo name={skill} />
+                  </span>
+                  <span className="truncate font-medium tracking-tight">{skill}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       ))}
     </div>
   );

@@ -24,14 +24,14 @@ export default function ContactRow({ onShowToast }) {
       {/* 3 Contact Rows with Clean Hairline Separators */}
       <div className="border-t border-b border-neutral-800/80 divide-y divide-neutral-800/80">
         {/* Row 1: Email */}
-        <div className="py-4 sm:py-5 flex items-center justify-between gap-4">
-          <div className="space-y-1">
+        <div className="py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="space-y-1 min-w-0">
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
               EMAIL
             </span>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <Mail className="w-4 h-4 text-crimson shrink-0" />
-              <span className="font-mono text-xs sm:text-sm text-crispWhite">
+              <span className="font-mono text-xs sm:text-sm text-crispWhite truncate">
                 {profileData.email}
               </span>
             </div>
@@ -51,14 +51,14 @@ export default function ContactRow({ onShowToast }) {
         </div>
 
         {/* Row 2: Phone / WhatsApp */}
-        <div className="py-4 sm:py-5 flex items-center justify-between gap-4">
-          <div className="space-y-1">
+        <div className="py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="space-y-1 min-w-0">
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
               PHONE / WHATSAPP
             </span>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <Phone className="w-4 h-4 text-crimson shrink-0" />
-              <span className="font-mono text-xs sm:text-sm text-crispWhite">
+              <span className="font-mono text-xs sm:text-sm text-crispWhite truncate">
                 {profileData.phone}
               </span>
             </div>

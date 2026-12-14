@@ -41,7 +41,7 @@ export default function ContactForm({ onShowToast }) {
   };
 
   return (
-    <div className="bg-[#0A0A0A] border border-crimson/25 rounded-2xl p-6 sm:p-8 lg:p-9 shadow-[0_0_20px_rgba(212,21,20,0.08)] transition-all duration-300 hover:border-crimson/40 hover:shadow-[0_0_25px_rgba(212,21,20,0.12)] space-y-6">
+    <div className="bg-[#0A0A0A] border border-crimson/25 rounded-2xl p-5 sm:p-8 lg:p-9 shadow-[0_0_20px_rgba(212,21,20,0.08)] transition-all duration-300 hover:border-crimson/40 hover:shadow-[0_0_25px_rgba(212,21,20,0.12)] space-y-5 sm:space-y-6">
       {/* Form Header */}
       <div>
         <p className="font-sans text-sm sm:text-base text-silver/85 leading-relaxed">

@@ -212,11 +212,11 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
             </span>
           </div>
 
-          <h3 className="font-sans font-bold text-lg sm:text-xl text-crispWhite group-hover:text-crimson transition-colors leading-snug line-clamp-2 min-h-[3rem] sm:min-h-[3.25rem] flex items-start">
+          <h3 className="font-sans font-bold text-lg sm:text-xl text-crispWhite group-hover:text-crimson transition-colors leading-snug line-clamp-2 sm:min-h-[3.25rem] flex items-start">
             {project.title}
           </h3>
 
-          <p className="font-sans text-xs sm:text-sm text-silver/80 leading-relaxed line-clamp-2 min-h-[2.5rem]">
+          <p className="font-sans text-xs sm:text-sm text-silver/80 leading-relaxed line-clamp-2 sm:min-h-[2.5rem]">
             {summaryText}
           </p>
         </div>
@@ -234,7 +234,7 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
             ))}
           </div>
 
-          <span className="px-3 py-1.5 rounded-lg bg-transparent border border-transparent group-hover:bg-crimson group-hover:text-crispWhite group-hover:border-crimson text-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
+          <span className="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-transparent border border-crimson/35 sm:border-transparent group-hover:bg-crimson group-hover:text-crispWhite group-hover:border-crimson text-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
             <span>Explore Live UI</span>
             <span className="group-hover:translate-x-0.5 transition-transform font-bold">→</span>
           </span>

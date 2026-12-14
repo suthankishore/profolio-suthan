@@ -93,15 +93,17 @@ export default function App() {
       {/* Main View Router */}
       <main className="flex-1">
         {modalOpen && selectedProject ? (
-          <ProjectModal
-            project={selectedProject}
-            isOpen={modalOpen}
-            onClose={handleCloseCaseStudy}
-            onSelectProject={handleSelectProject}
-            onShowToast={showToast}
-          />
+          <div key={`case-${selectedProject.id}`} className="animate-view-enter">
+            <ProjectModal
+              project={selectedProject}
+              isOpen={modalOpen}
+              onClose={handleCloseCaseStudy}
+              onSelectProject={handleSelectProject}
+              onShowToast={showToast}
+            />
+          </div>
         ) : (
-          <>
+          <div key={activeView} className="animate-view-enter">
             {activeView === 'home' && (
               <HomeView
                 onNavigateToProjects={handleNavigateToProjects}
@@ -123,7 +125,7 @@ export default function App() {
                 onShowToast={showToast}
               />
             )}
-          </>
+          </div>
         )}
       </main>
 
