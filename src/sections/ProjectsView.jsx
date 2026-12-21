@@ -21,6 +21,8 @@ const projectHeroImages = {
   '05': sidxPortfolioImg,
   soleva: solevaFootwearImg,
   '06': solevaFootwearImg,
+  aquapure: `${import.meta.env.BASE_URL}aquapure-cover.png`,
+  '08': `${import.meta.env.BASE_URL}aquapure-cover.png`,
 };
 
 function renderCardPreviewSnapshot(id) {
@@ -238,7 +240,9 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                   <img
                     src={projectHeroImages[project.id]}
                     alt={project.title}
-                    className="w-full h-full object-cover object-top grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out"
+                    className={`w-full h-full object-cover ${
+                      project.id === 'aquapure' ? 'object-center' : 'object-top'
+                    } grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out`}
                   />
                 </div>
                 {/* Subtle dark gradient fade into card body */}
@@ -333,8 +337,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
           <Reveal delay={30} className="h-full">
           <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
             <div className="space-y-4">
-              <div className="flex items-center justify-between font-mono text-xs">
-                <span className="text-crimson font-bold">07 // EDTECH &amp; AI</span>
+              <div className="flex items-center justify-end font-mono text-xs">
                 <span className="px-2.5 py-1 rounded-md bg-crimson/15 border border-crimson/40 text-crimson text-[10px] font-bold">
                   <span className="build-counter">{Math.round(progressKalki)}</span>% BUILT
                 </span>
@@ -390,8 +393,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
           <Reveal delay={60} className="h-full">
           <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
             <div className="space-y-4">
-              <div className="flex items-center justify-between font-mono text-xs">
-                <span className="text-crimson font-bold">08 // FIELD OPERATIONS</span>
+              <div className="flex items-center justify-end font-mono text-xs">
                 <span className="px-2.5 py-1 rounded-md bg-crimson/15 border border-crimson/40 text-crimson text-[10px] font-bold">
                   <span className="build-counter">{Math.round(progressFieldora)}</span>% BUILT
                 </span>

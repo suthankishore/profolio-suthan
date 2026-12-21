@@ -192,6 +192,7 @@ const getNormalizedId = (p) => {
   if (id === '04' || id === 'abc') return 'abc';
   if (id === '05' || id === 'sidx') return 'sidx';
   if (id === '06' || id === 'soleva') return 'soleva';
+  if (id === '08' || id === 'aquapure') return 'aquapure';
   return id;
 };
 
@@ -285,6 +286,19 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
     products: initialSolevaProducts.map(p => ({ ...p }))
   });
 
+  // AquaPure 6-slide carousel exported from AquaPure_LinkedIn_Carousel.pdf
+  const aquapureSlides = [
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-1.png`,
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-2.png`,
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-3.png`,
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-4.png`,
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-5.png`,
+    `${import.meta.env.BASE_URL}aquapure-slides/slide-6.png`
+  ];
+  const [aquapureSlide, setAquapureSlide] = useState(0);
+  const [aquapureSlideError, setAquapureSlideError] = useState(false);
+  const [aquapureAutoPlay, setAquapureAutoPlay] = useState(true);
+
   // Reset or initialize state when project changes or view opens
   useEffect(() => {
     if (isOpen && project) {
@@ -303,6 +317,13 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
         setSidxState(prev => ({ ...prev, step: 1, autoPlay: true }));
       } else if (normId === 'soleva') {
         setSolevaState(prev => ({ ...prev, step: 1, autoPlay: true }));
+      } else if (normId === 'aquapure') {
+        const startIdx = project.initialStep
+          ? Math.min(Math.max(project.initialStep - 1, 0), aquapureSlides.length - 1)
+          : 0;
+        setAquapureSlide(startIdx);
+        setAquapureSlideError(false);
+        setAquapureAutoPlay(true);
       }
 
       return () => {
@@ -313,16 +334,29 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
     }
   }, [isOpen, project]);
 
-  // Handle ESC key
+  // Handle ESC key + ArrowLeft / ArrowRight for AquaPure slide carousel (silent SFX)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
         onClose();
+        return;
+      }
+      if (normId === 'aquapure') {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setAquapureSlideError(false);
+          setAquapureSlide((prev) => (prev + 1) % aquapureSlides.length);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setAquapureSlideError(false);
+          setAquapureSlide((prev) => (prev - 1 + aquapureSlides.length) % aquapureSlides.length);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, normId]);
 
   const handleClose = () => {
     onClose();
@@ -432,6 +466,16 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
     }, 3600);
     return () => clearInterval(timer);
   }, [isOpen, project, normId, solevaState.autoPlay]);
+
+  // AquaPure 2s auto-slide timer (resets cleanly on manual Prev/Next/Dot/Key navigation)
+  useEffect(() => {
+    if (!isOpen || !project || normId !== 'aquapure' || !aquapureAutoPlay) return;
+    const timer = setTimeout(() => {
+      setAquapureSlideError(false);
+      setAquapureSlide((prev) => (prev + 1) % aquapureSlides.length);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [isOpen, project, normId, aquapureAutoPlay, aquapureSlide]);
 
   if (!isOpen || !project) return null;
 
@@ -2335,6 +2379,129 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
       );
     }
 
+    if (normId === 'aquapure') {
+      const goToSlide = (idx) => {
+        setAquapureSlideError(false);
+        setAquapureSlide(idx);
+      };
+      const prevSlide = () => {
+        setAquapureSlideError(false);
+        setAquapureSlide((prev) => (prev - 1 + aquapureSlides.length) % aquapureSlides.length);
+      };
+      const nextSlide = () => {
+        setAquapureSlideError(false);
+        setAquapureSlide((prev) => (prev + 1) % aquapureSlides.length);
+      };
+
+      return (
+        <div className="rounded-xl border border-borderDark bg-obsidian overflow-hidden shadow-2xl flex flex-col">
+          {/* Top Window Bar */}
+          <div className="px-3.5 py-2.5 bg-[#111111] border-b border-borderDark flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2A2A2A]"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2A2A2A]"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              </div>
+              <span className="font-mono text-[11px] text-silver bg-obsidian border border-borderDark px-2.5 py-0.5 rounded">
+                aquapure-deck // slide-{aquapureSlide + 1}.png
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-[11px] text-silver tracking-wider">
+                <span className="text-crimson font-bold">{aquapureSlide + 1}</span>
+                {' / '}
+                {aquapureSlides.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAquapureAutoPlay((p) => !p)}
+                className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  aquapureAutoPlay
+                    ? 'border-crimson bg-crimson/15 text-crispWhite'
+                    : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${aquapureAutoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
+                <span>{aquapureAutoPlay ? 'AUTO: 2S' : 'PAUSED'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Subtle Auto-Slide Progress Bar */}
+          <div className="w-full h-[2px] bg-[#161616] overflow-hidden">
+            <div
+              className="h-full bg-crimson transition-all duration-300"
+              style={{ width: `${Math.round(((aquapureSlide + 1) / aquapureSlides.length) * 100)}%` }}
+            />
+          </div>
+
+          {/* Slide Viewport (compact 16:9 modal size + object-contain inside dark stage) */}
+          <div className="relative bg-[#07111F] aspect-[16/9] w-full flex items-center justify-center overflow-hidden">
+            {!aquapureSlideError ? (
+              <img
+                key={aquapureSlides[aquapureSlide]}
+                src={aquapureSlides[aquapureSlide]}
+                alt={`AquaPure showcase slide ${aquapureSlide + 1} of ${aquapureSlides.length}`}
+                onError={() => setAquapureSlideError(true)}
+                className="w-full h-full object-contain select-none"
+              />
+            ) : (
+              <div className="text-center font-mono space-y-1.5 px-4">
+                <div className="text-xs text-crimson font-semibold uppercase">Slide Asset Missing Locally</div>
+                <div className="text-[11px] text-silver">{aquapureSlides[aquapureSlide]}</div>
+                <div className="text-[10px] text-mutedSilver">
+                  Place pre-exported PNGs in public/aquapure-slides/slide-1.png .. slide-5.png
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Carousel Controls: Prev, 5 Dots, Counter, Next (100% silent inside #modal-live-stage) */}
+          <div className="px-3.5 py-2.5 bg-[#0C0C0C] border-t border-borderDark flex items-center justify-between gap-3 font-mono">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-crimson/15 border border-borderDark hover:border-crimson/60 text-[11px] text-silver hover:text-crispWhite transition-colors cursor-pointer"
+            >
+              ← Prev
+            </button>
+
+            <div className="flex items-center gap-2" role="tablist" aria-label="AquaPure slides">
+              {aquapureSlides.map((_, idx) => {
+                const isActive = idx === aquapureSlide;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-selected={isActive}
+                    onClick={() => goToSlide(idx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      isActive
+                        ? 'w-6 bg-crimson'
+                        : 'w-2 bg-borderBright hover:bg-silver'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="px-3 py-1.5 rounded-lg bg-[#111111] hover:bg-crimson/15 border border-borderDark hover:border-crimson/60 text-[11px] text-silver hover:text-crispWhite transition-colors cursor-pointer"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     return null;
   };
 
@@ -2400,39 +2567,72 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     </div>
                   </div>
 
-                  {/* Theme Crimson Primary Action + Chrome Silver GitHub Action */}
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <a
-                      href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-sfx-button="true"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        notify('Opening Live Production Deployment ↗');
-                        window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
-                      }}
-                      className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
-                    >
-                      <span>Live Demo</span>
-                      <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                    </a>
-                    <a
-                      href={project.githubUrl || 'https://github.com/suthankishore'}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-sfx-button="true"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        notify('Opening GitHub Repository ↗');
-                        window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
-                      }}
-                      className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
-                    >
-                      <span>GitHub Code</span>
-                      <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                    </a>
-                  </div>
+                  {/* Dual Action Buttons (Mobile App APK & Admin Panel for AquaPure; Live Demo & GitHub for others) */}
+                  {normId === 'aquapure' ? (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <button
+                        type="button"
+                        data-sfx-button="true"
+                        onClick={() => {
+                          setAquapureSlideError(false);
+                          setAquapureSlide(1);
+                          notify('Opened AquaPure Android Mobile App (APK) Slide');
+                          document.getElementById('modal-live-stage')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }}
+                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                      >
+                        <span>Mobile App (APK)</span>
+                        <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </button>
+                      <button
+                        type="button"
+                        data-sfx-button="true"
+                        onClick={() => {
+                          setAquapureSlideError(false);
+                          setAquapureSlide(3);
+                          notify('Opened AquaPure Vercel Admin Panel Slide');
+                          document.getElementById('modal-live-stage')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }}
+                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                      >
+                        <span>Admin Panel</span>
+                        <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-sfx-button="true"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          notify('Opening Live Production Deployment ↗');
+                          window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
+                        }}
+                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                      >
+                        <span>Live Demo</span>
+                        <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </a>
+                      <a
+                        href={project.githubUrl || 'https://github.com/suthankishore'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-sfx-button="true"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          notify('Opening GitHub Repository ↗');
+                          window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
+                        }}
+                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                      >
+                        <span>GitHub Code</span>
+                        <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 {/* Right: Clean Live Interactive UI Preview Window (7 cols, Zero Extra Top Headers) */}

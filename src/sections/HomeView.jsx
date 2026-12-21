@@ -36,7 +36,10 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
     return () => clearInterval(timer);
   }, []);
 
-  const top4Projects = projectsData.slice(0, 4);
+  const featuredIds = ['pos', 'studio', 'aquapure', 'abc'];
+  const top4Projects = featuredIds
+    .map((id) => projectsData.find((p) => p.id === id))
+    .filter(Boolean);
 
   const scrollToFeatured = () => {
     const el = document.getElementById('featured-projects-section');

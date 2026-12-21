@@ -19,6 +19,7 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
     : (id === '04' || id === 'abc') ? 'abc'
     : (id === '05' || id === 'sidx') ? 'sidx'
     : (id === '06' || id === 'soleva') ? 'soleva'
+    : (id === '08' || id === 'aquapure') ? 'aquapure'
     : id;
 
   const renderCardThumbnail = () => {
@@ -158,6 +159,7 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
     : normId === 'soleva' ? solevaFootwearImg
     : normId === 'sidx' ? sidxPortfolioImg
     : normId === 'abc' ? abcVerifyImg
+    : normId === 'aquapure' ? `${import.meta.env.BASE_URL}aquapure-cover.png`
     : null;
 
   return (
@@ -172,7 +174,9 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
             <img
               src={heroImage}
               alt={project.title}
-              className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+              className={`w-full h-full object-cover ${
+                normId === 'aquapure' ? 'object-center' : 'object-top'
+              } group-hover:scale-[1.04] transition-transform duration-500 ease-out`}
             />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0E1013] via-[#0E1013]/40 to-transparent pointer-events-none" />

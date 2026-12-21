@@ -115,9 +115,121 @@ export const projectsData = [
     demoType: "studio"
   },
   {
-    id: "honey",
+    id: "aquapure",
     number: "03",
     index: "03",
+    type: "client",
+    badge: "MOBILE APK",
+    categoryLabel: "CLIENT WORK • MOBILE & AI",
+    category: "CLIENT WORK",
+    isClient: true,
+    title: "AquaPure — E-Commerce Mobile App (Android APK) & AI Auto-Marketing",
+    tagline: "Hybrid Android e-commerce APK, Vercel Admin Panel & n8n AI marketing",
+    shortSummary: "Dual B2C Customer & B2B Dealer (MOQ) Android e-commerce platform with Firebase real-time orders, a Vercel Admin Command Center, and an automated n8n + Gemini AI Instagram marketing pipeline.",
+    description: "Dual B2C Customer & B2B Dealer (MOQ) Android e-commerce platform with Firebase real-time orders, a Vercel Admin Command Center, and an automated n8n + Gemini AI Instagram marketing pipeline.",
+    url: "aquapure-admin.vercel.app",
+    displayUrl: "aquapure-admin.vercel.app",
+    apkLabel: "Mobile App (APK)",
+    adminLabel: "Admin Panel",
+    image: `${import.meta.env.BASE_URL}aquapure-cover.png`,
+    tech: ["React (Vite)", "Capacitor", "Firebase", "n8n AI"],
+    fullTech: [
+      "React (Vite)",
+      "Capacitor (Android APK)",
+      "Firebase Auth & Firestore",
+      "FCM Push & SMS",
+      "Vercel Admin Panel",
+      "n8n AI Workflow",
+      "Gemini AI",
+      "Instagram API Automation"
+    ],
+    tags: ["React (Vite)", "Capacitor", "Firebase", "n8n AI"],
+    problem: "Distributors lacked a unified mobile storefront separating single-unit retail customer purchases from approved B2B dealer MOQ wholesale pricing.",
+    problemPoints: [
+      "Distributors lacked a unified mobile storefront separating single-unit retail customer purchases from approved B2B dealer MOQ wholesale pricing.",
+      "Order status tracking, pending dealer approvals, and regional fulfillment relied on manual phone and WhatsApp follow-ups.",
+      "Promoting 55+ purifier SKUs on Instagram required repetitive manual copywriting, graphics preparation, and post scheduling."
+    ],
+    solution: "Engineered a Capacitor Android APK with dual Customer and Approved Dealer (MOQ) portals synced to Firebase Firestore for real-time order updates and notifications.",
+    solutionPoints: [
+      "Engineered a Capacitor Android APK with dual Customer and Approved Dealer (MOQ) portals synced to Firebase Firestore for real-time order updates and notifications.",
+      "Paired the mobile app with a Vercel Admin Command Center for dealer approvals and an n8n + Gemini AI workflow that automates Instagram catalog promotions."
+    ],
+    features: [
+      "Dual Customer & Dealer Portals: Role-aware storefront switching between retail pricing and approved B2B dealer MOQ bulk cart quantities.",
+      "Android APK & Real-Time Sync: Packaged via Capacitor with Firebase Auth, Firestore live order sync, push notifications, and dispatch alerts.",
+      "Vercel Admin Command Center: Live operations dashboard tracking revenue, customer/dealer orders, 55-SKU inventory, and instant dealer verification.",
+      "n8n + Gemini AI Social Pipeline: Automated workflow generating product hooks, hashtags, and Instagram promos whenever new SKUs are added."
+    ],
+    businessValue: [
+      "Unified B2C & B2B Commerce: Replaced manual dealer rate-card calls with self-serve MOQ bulk cart ordering directly on Android.",
+      "Centralized Dispatch Visibility: Brought live orders, regional routes, and dealer approvals into one real-time Vercel admin panel.",
+      "Automated Social Marketing: Eliminated repetitive manual copywriting and scheduling through n8n + Gemini AI catalog triggers.",
+      "Field-Ready Mobile Adoption: Distributable Android APK enables dealers to browse and reorder inventory quickly from anywhere."
+    ],
+    demoType: "aquapure"
+  },
+  {
+    id: "abc",
+    number: "04",
+    index: "04",
+    type: "personal",
+    badge: "FINAL YEAR PROJECT",
+    categoryLabel: "FINAL YEAR PROJECT • AI & WEB3",
+    category: "FINAL YEAR PROJECT",
+    isClient: false,
+    title: "AI-Enabled Blockchain-Based Certificate Verification System",
+    tagline: "Cryptographic credential verification with OCR tamper heatmap detection",
+    shortSummary: "Tamper-proof academic credential verification portal combining QR-linked blockchain hashes, IPFS metadata, EasyOCR text comparison, and OpenCV tamper heatmaps.",
+    description: "Academic & institutional credential verification platform utilizing SHA-256 blockchain hashes and IPFS decentralized storage, paired with an OpenCV & EasyOCR tamper heatmap engine that flags forged student names and altered grades.",
+    url: "abc-verify.onrender.com",
+    displayUrl: "abc-verify.onrender.com",
+    githubUrl: "https://github.com/suthankishore/abc-certificate-verification",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    tech: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
+    fullTech: [
+      "Python",
+      "Flask",
+      "EasyOCR",
+      "OpenCV",
+      "IPFS",
+      "Blockchain",
+      "SHA-256",
+      "QR Verification",
+      "REST APIs",
+      "Render"
+    ],
+    tags: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
+    problem: "Academic transcripts and degree certificates can be subtly edited using PDF editors to alter candidate names or grades, while traditional registrar verification forces employers and institutions to wait days or weeks for manual confirmation.",
+    problemPoints: [
+      "Academic transcripts and degree certificates can be subtly altered using PDF editors to forge student names or grades.",
+      "Employers and institutions often wait days or weeks for manual registrar confirmation when validating candidate credentials.",
+      "Basic QR or hash-only checks fail to visually pinpoint which exact region of an uploaded certificate was tampered with."
+    ],
+    solution: "Architected a two-tier forensic verification platform in Python and Flask. Scanning the embedded QR code fetches immutable SHA-256 hashes and IPFS metadata on-chain, while an optional AI audit runs EasyOCR text diffing and OpenCV pixel analysis to highlight tampered regions in red.",
+    solutionPoints: [
+      "Built a two-tier verification portal in Python and Flask combining QR-linked SHA-256 blockchain records and decentralized IPFS metadata.",
+      "Integrated an EasyOCR text comparison and OpenCV pixel tamper heatmap that highlights altered zones in red while marking untouched regions green."
+    ],
+    features: [
+      "QR Code Credential Lookup: Instant scan retrieves the immutable IPFS CID and SHA-256 hash stored on-chain.",
+      "On-Chain Record Verification: Displays verified candidate name, issuing college, registration details, and cryptographic match status.",
+      "EasyOCR Text Diff Engine: Extracts text from uploaded candidate PDFs and compares every field against the blockchain record.",
+      "OpenCV Forensic Tamper Heatmap: Visually isolates altered zones (such as forged names) in red while confirming authentic areas in green.",
+      "Flask Verification API: Python backend orchestrating OCR extraction, hash validation, and real-time verdict reporting."
+    ],
+    businessValue: [
+      "Seconds-Long Verification: Reduced institutional credential validation from days of manual checks to an instant automated scan.",
+      "Single-Field Forgery Detection: Caught subtle PDF name and grade edits that visual inspection often misses.",
+      "Visual Forensic Explainability: Gave verifiers both cryptographic SHA-256 proof and an intuitive green-vs-red tamper heatmap.",
+      "Tamper-Proof Decentralization: Stored immutable certificate metadata on IPFS to prevent single-point record manipulation."
+    ],
+    demoType: "abc"
+  },
+  {
+    id: "honey",
+    number: "05",
+    index: "05",
     type: "client",
     badge: "CLIENT WORK",
     categoryLabel: "CLIENT WORK • D2C COMMERCE",
@@ -169,66 +281,9 @@ export const projectsData = [
     demoType: "honey"
   },
   {
-    id: "abc",
-    number: "04",
-    index: "04",
-    type: "personal",
-    badge: "FINAL YEAR PROJECT",
-    categoryLabel: "FINAL YEAR PROJECT • AI & WEB3",
-    category: "FINAL YEAR PROJECT",
-    isClient: false,
-    title: "ABC Certificate Verification System",
-    tagline: "Cryptographic credential verification with OCR tamper heatmap detection",
-    shortSummary: "Tamper-proof academic credential verification portal combining QR-linked blockchain hashes, IPFS metadata, EasyOCR text comparison, and OpenCV tamper heatmaps.",
-    description: "Academic & institutional credential verification platform utilizing SHA-256 blockchain hashes and IPFS decentralized storage, paired with an OpenCV & EasyOCR tamper heatmap engine that flags forged student names and altered grades.",
-    url: "abc-verify.onrender.com",
-    displayUrl: "abc-verify.onrender.com",
-    githubUrl: "https://github.com/suthankishore/abc-certificate-verification",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-    tech: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
-    fullTech: [
-      "Python",
-      "Flask",
-      "EasyOCR",
-      "OpenCV",
-      "IPFS",
-      "Blockchain",
-      "SHA-256",
-      "QR Verification",
-      "REST APIs",
-      "Render"
-    ],
-    tags: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
-    problem: "Academic transcripts and degree certificates can be subtly edited using PDF editors to alter candidate names or grades, while traditional registrar verification forces employers and institutions to wait days or weeks for manual confirmation.",
-    problemPoints: [
-      "Academic transcripts and degree certificates can be subtly altered using PDF editors to forge student names or grades.",
-      "Employers and institutions often wait days or weeks for manual registrar confirmation when validating candidate credentials.",
-      "Basic QR or hash-only checks fail to visually pinpoint which exact region of an uploaded certificate was tampered with."
-    ],
-    solution: "Architected a two-tier forensic verification platform in Python and Flask. Scanning the embedded QR code fetches immutable SHA-256 hashes and IPFS metadata on-chain, while an optional AI audit runs EasyOCR text diffing and OpenCV pixel analysis to highlight tampered regions in red.",
-    solutionPoints: [
-      "Built a two-tier verification portal in Python and Flask combining QR-linked SHA-256 blockchain records and decentralized IPFS metadata.",
-      "Integrated an EasyOCR text comparison and OpenCV pixel tamper heatmap that highlights altered zones in red while marking untouched regions green."
-    ],
-    features: [
-      "QR Code Credential Lookup: Instant scan retrieves the immutable IPFS CID and SHA-256 hash stored on-chain.",
-      "On-Chain Record Verification: Displays verified candidate name, issuing college, registration details, and cryptographic match status.",
-      "EasyOCR Text Diff Engine: Extracts text from uploaded candidate PDFs and compares every field against the blockchain record.",
-      "OpenCV Forensic Tamper Heatmap: Visually isolates altered zones (such as forged names) in red while confirming authentic areas in green.",
-      "Flask Verification API: Python backend orchestrating OCR extraction, hash validation, and real-time verdict reporting."
-    ],
-    businessValue: [
-      "Seconds-Long Verification: Reduced institutional credential validation from days of manual checks to an instant automated scan.",
-      "Single-Field Forgery Detection: Caught subtle PDF name and grade edits that visual inspection often misses.",
-      "Visual Forensic Explainability: Gave verifiers both cryptographic SHA-256 proof and an intuitive green-vs-red tamper heatmap.",
-      "Tamper-Proof Decentralization: Stored immutable certificate metadata on IPFS to prevent single-point record manipulation."
-    ],
-    demoType: "abc"
-  },
-  {
     id: "sidx",
-    number: "05",
-    index: "05",
+    number: "06",
+    index: "06",
     type: "client",
     badge: "CLIENT WORK",
     categoryLabel: "CLIENT WORK • CREATIVE PORTFOLIO",
@@ -282,8 +337,8 @@ export const projectsData = [
   },
   {
     id: "soleva",
-    number: "06",
-    index: "06",
+    number: "07",
+    index: "07",
     type: "personal",
     badge: "PRACTICE PROJECT",
     categoryLabel: "PRACTICE PROJECT • E-COMMERCE",
