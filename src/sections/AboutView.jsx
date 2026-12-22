@@ -75,7 +75,7 @@ export default function AboutView({ onShowToast }) {
               </p>
 
               <p className="font-sans text-[13.5px] sm:text-base text-silver/90 leading-relaxed text-left">
-                I focus on writing maintainable code and building user interfaces that solve real operational problems. I am currently looking for Full-Time and Internship opportunities where I can contribute to production software, collaborate with strong engineering teams, and grow as a developer.
+                I focus on writing maintainable code and building user interfaces that solve real operational problems. I also package responsive web apps into Android builds (Capacitor / PWA) when clients need mobile access. I am currently looking for Full-Time and Internship opportunities where I can contribute to production software, collaborate with strong engineering teams, and grow as a developer.
               </p>
             </div>
 

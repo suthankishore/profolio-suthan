@@ -169,7 +169,7 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
     >
       {/* Top Preview: Edge-to-edge color image with light hover zoom */}
       {hasImage ? (
-        <div className="relative w-full h-52 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
+        <div className="relative w-full h-44 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
           <div className="w-full h-full overflow-hidden">
             <img
               src={heroImage}
@@ -198,10 +198,10 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
       )}
 
       {/* Card Content */}
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
         <div className="space-y-2.5">
-          {/* Top Badge Row: Right-aligned Live Status Capsule */}
-          <div className="flex items-center justify-end font-mono text-xs">
+          {/* Top Badge Row: Left-aligned on mobile, right-aligned on desktop */}
+          <div className="flex items-center justify-start sm:justify-end font-mono text-xs">
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase transition-colors ${
                 isClient
@@ -226,19 +226,19 @@ export default function ProjectCard({ project, onOpenCaseStudy, onOpenProject, o
         </div>
 
         {/* Footer: Tech Stack (Max 4 pills) & Tactile Interactive Trigger */}
-        <div className="pt-3.5 border-t border-borderDark flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-3.5 border-t border-borderDark flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {techList.slice(0, 4).map((t, idx) => (
               <span
                 key={idx}
-                className="font-mono text-[10px] sm:text-[11px] text-silver/90 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap transition-colors"
+                className="font-mono text-[10px] sm:text-[11px] text-silver/90 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap transition-colors"
               >
                 {t}
               </span>
             ))}
           </div>
 
-          <span className="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-lg bg-transparent border border-crimson/35 sm:border-transparent group-hover:bg-crimson group-hover:text-crispWhite group-hover:border-crimson text-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
+          <span className="w-full sm:w-auto justify-center px-3 py-2.5 sm:py-1.5 rounded-lg bg-crimson/10 sm:bg-transparent border border-crimson/40 sm:border-transparent group-hover:bg-crimson group-hover:text-crispWhite group-hover:border-crimson text-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 group-hover:shadow-[0_0_14px_rgba(212,21,20,0.4)] shrink-0">
             <span>Explore Live UI</span>
             <span className="group-hover:translate-x-0.5 transition-transform font-bold">→</span>
           </span>

@@ -10,13 +10,13 @@ export const projectsData = [
     isClient: true,
     title: "Thatha Patti Kadai — Restaurant POS & Billing",
     tagline: "High-speed offline-first billing & restaurant POS system",
-    shortSummary: "Real-time restaurant order management, automated tax calculation, and instant thermal receipt billing deployed for daily counter operations.",
+    shortSummary: "Counter billing PWA with dynamic UPI QR payments, live item toggles, sales analytics, and JWT-secured Django + React architecture.",
     description: "Custom point-of-sale and kitchen billing engine engineered for busy South Indian dining establishments. Features instantaneous thermal receipt generation, live table order management, cash/UPI reconciliation, and local SQLite audit persistence.",
-    url: "thathapattikadai.vercel.app",
-    displayUrl: "thathapattikadai.vercel.app",
-    githubUrl: "https://github.com/suthankishore/thatha-patti-kadai-pos",
+    url: "https://thathappattikadai.vercel.app/",
+    displayUrl: "thathappattikadai.vercel.app",
+    githubUrl: "https://github.com/suthankishore/THATHAPATTIKADAIBILLINGSOFTWARE",
     image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80",
-    tech: ["React", "Python", "REST APIs", "SQLite", "Tailwind CSS"],
+    tech: ["React", "Django", "Django REST (DRF)", "PostgreSQL"],
     fullTech: [
       "React.js",
       "Python",
@@ -26,9 +26,12 @@ export const projectsData = [
       "PostgreSQL",
       "Cloudinary",
       "JWT Token",
-      "RBAC"
+      "RBAC",
+      "Supabase",
+      "Vercel",
+      "Render"
     ],
-    tags: ["React", "Python", "REST APIs", "SQLite", "Tailwind CSS"],
+    tags: ["React", "Django", "Django REST (DRF)", "PostgreSQL"],
     problem: "During peak dining rush hours, counter staff relied on handwritten paper slips and manual calculators—leading to slow customer queues, frequent billing arithmetic mistakes, forgotten add-ons, and zero visibility into daily cash versus UPI revenue splits.",
     problemPoints: [
       "Local tiffin centers handle high rush-hour footfall where manual paper billing slows down counter service and leads to calculation mistakes.",
@@ -66,51 +69,51 @@ export const projectsData = [
     categoryLabel: "CLIENT WORK • FULL-STACK",
     category: "CLIENT WORK",
     isClient: true,
-    title: "V2 Cinematic Studio — Booking, Token Portal & Accounts Suite",
-    tagline: "Comprehensive studio workflow & client proofing ecosystem",
-    shortSummary: "End-to-end photography studio platform uniting shoot booking, Admin token & WhatsApp dispatch, Total/Advance/Balance ledger, client photo selection, and digital album delivery.",
-    description: "Full-lifecycle enterprise studio management software handling client lead intake, automated WhatsApp token dispatch, milestone-based ledger accounting, cloud proof review, and interactive photo selection.",
-    url: "v2cinematicstudio.in/portal",
-    displayUrl: "v2cinematicstudio.in/portal",
-    githubUrl: "https://github.com/suthankishore/v2-cinematic-studio-suite",
+    title: "V2 Cinematic Studio — Client Gallery, Booking & Album Delivery Platform",
+    tagline: "Private token-protected client galleries, booking & album delivery",
+    shortSummary: "End-to-end photography & videography studio platform uniting public shoot bookings, private client galleries, photo shortlisting, and digital album previews.",
+    description: "End-to-end photography & videography studio platform uniting public shoot bookings, private client galleries, photo shortlisting, and digital album previews.",
+    url: "https://suthankishore.github.io/studiowebsitev2/index.html",
+    displayUrl: "suthankishore.github.io/studiowebsitev2",
+    githubUrl: "https://github.com/suthankishore/studiowebsitev2",
     image: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80",
-    tech: ["React", "Python", "Flask", "MySQL", "REST APIs", "WhatsApp API"],
+    tech: ["HTML/CSS3", "JavaScript", "Firebase", "Cloudinary"],
     fullTech: [
-      "React.js",
-      "Python",
-      "Flask",
-      "MySQL",
-      "REST APIs",
-      "WhatsApp API",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Firebase Auth",
+      "Firebase Firestore",
       "Cloudinary",
-      "Client Token Auth",
-      "Protected Routes"
+      "PDF Preview",
+      "Token + Phone Access",
+      "Responsive Design"
     ],
-    tags: ["React", "Python", "Flask", "MySQL", "REST APIs", "WhatsApp API"],
-    problem: "The studio previously tracked wedding shoot inquiries, partial advance payments, and hundreds of raw photo selections across scattered WhatsApp threads and spreadsheets—causing delayed album approvals, missed balance follow-ups, and repetitive manual coordination.",
+    tags: ["HTML/CSS3", "JavaScript", "Firebase", "Cloudinary"],
+    problem: "Wedding shoot inquiries, event dates, and package requests were handled manually across scattered WhatsApp messages and phone calls.",
     problemPoints: [
-      "Wedding shoot inquiries, event dates, and package selections were managed manually across scattered WhatsApp threads.",
-      "Tracking partial advance payments, installments, and remaining balances in spreadsheets led to missed follow-ups.",
-      "Sharing hundreds of raw proofs and collecting photo shortlists for final album design took days of manual coordination."
+      "Wedding shoot inquiries, event dates, and package requests were handled manually across scattered WhatsApp messages and phone calls.",
+      "Sharing hundreds of event photos and collecting favorite shortlists from clients for album design took days of manual back-and-forth.",
+      "Clients had no single place to revisit their proof folders or review album layouts online before final print."
     ],
-    solution: "Built a full-stack studio management and client portal using React, Python Flask, and MySQL. Admins approve bookings to auto-generate unique access tokens, dispatch WhatsApp confirmations, log installment balances, and publish private proof galleries where couples shortlist album photos online.",
+    solution: "Built a unified studio portal connecting shoot booking requests, a private token-protected client gallery, folder-wise photo browsing, and online album previews.",
     solutionPoints: [
-      "Built an end-to-end photography studio portal connecting public shoot bookings, an Admin approval dashboard, and a private client gallery.",
-      "Automated unique client access token generation and WhatsApp alerts alongside a live Total/Advance/Balance ledger and digital album preview."
+      "Built a unified studio portal connecting shoot booking requests, a private token-protected client gallery, folder-wise photo browsing, and online album previews.",
+      "Gave every client instant access with their unique token and phone number so selection and album review happen in real time without manual file transfers."
     ],
     features: [
-      "Public Shoot Booking Flow: Captures client details, event packages, and shoot dates directly into the Admin approval queue.",
-      "Automated Token & WhatsApp Dispatch: One-click booking approval generates a unique access token (e.g., V2-KP26-8841X) with pre-filled WhatsApp confirmation.",
-      "Client Accounts & Balance Ledger: Tracks Total Package, Advance Paid, Installments, and Balance Due with live settlement progress.",
-      "Cloud Proof Upload & Alerts: Admin gallery uploader syncs high-resolution proofs and notifies clients via WhatsApp with login credentials.",
-      "Interactive Client Photo Selection: Token-gated portal where couples shortlist favorite frames for final album design.",
-      "3D Digital Album Spread Preview: Interactive two-page spread viewer letting clients flip through their curated album online."
+      "Public Studio Showcase & Booking Flow: Captures wedding/event inquiries, package choices, and shoot details directly for studio review.",
+      "Token-Gated Client Gallery Login: Private access using a unique client token (e.g., V2-H91E-I4BORZ) and registered phone number.",
+      "Folder-Wise Proof Browsing: Organizes event photos into clear folders (Wedding, Reception, Candid, Haldi / Mehendi, Outdoor, or custom folders) for quick viewing.",
+      "Live Photo Selection & Submission: Couples mark favorite frames with a live selection counter and submit their final shortlist directly to the studio.",
+      "Digital Album Preview Viewer: Lets clients open and review their album PDF preview directly inside the gallery portal.",
+      "Admin Studio Workspace: Dedicated pages for client setup, bulk folder uploads, album preview uploads, and dark-and-orange studio branding."
     ],
     businessValue: [
-      "Centralized Studio Operations: Unified booking requests, client communications, and accounts into a single admin console.",
-      "Faster Album Turnaround: Online proof shortlisting eliminated manual file sharing and shortened photo-selection cycles.",
-      "Transparent Payment Tracking: Real-time installment logs removed confusion over pending shoot balances.",
-      "Elevated Client Experience: Branded token login and interactive album spread previews delivered a premium studio handoff."
+      "Faster Album Turnaround: Direct online shortlisting removes manual photo back-and-forth and speeds up album design.",
+      "Organized Client Handoff: Keeps event folders, selections, and album previews together in one branded portal.",
+      "Always-On Client Access: Clients can view proofs and review albums anytime on mobile or desktop without server delays.",
+      "Elevated Studio Experience: Delivers a premium dark-mode presentation matching V2 Cinematic Studio's brand identity."
     ],
     demoType: "studio"
   },
@@ -127,23 +130,26 @@ export const projectsData = [
     tagline: "Hybrid Android e-commerce APK, Vercel Admin Panel & n8n AI marketing",
     shortSummary: "Dual B2C Customer & B2B Dealer (MOQ) Android e-commerce platform with Firebase real-time orders, a Vercel Admin Command Center, and an automated n8n + Gemini AI Instagram marketing pipeline.",
     description: "Dual B2C Customer & B2B Dealer (MOQ) Android e-commerce platform with Firebase real-time orders, a Vercel Admin Command Center, and an automated n8n + Gemini AI Instagram marketing pipeline.",
-    url: "aquapure-admin.vercel.app",
-    displayUrl: "aquapure-admin.vercel.app",
+    url: "https://aquapure-amber.vercel.app/",
+    displayUrl: "aquapure-amber.vercel.app",
+    apkUrl: "https://drive.google.com/file/d/1RwhusZOoefhyDS0fe_UmuSwiuMmlr2Zj/view?usp=sharing",
+    adminUrl: "https://aquapure-amber.vercel.app/",
     apkLabel: "Mobile App (APK)",
     adminLabel: "Admin Panel",
     image: `${import.meta.env.BASE_URL}aquapure-cover.png`,
-    tech: ["React (Vite)", "Capacitor", "Firebase", "n8n AI"],
+    tech: ["React (Vite)", "Capacitor", "Firebase", "n8n"],
     fullTech: [
       "React (Vite)",
       "Capacitor (Android APK)",
       "Firebase Auth & Firestore",
-      "FCM Push & SMS",
+      "Cloudinary",
+      "FCM Push, SMS & EmailJS",
       "Vercel Admin Panel",
-      "n8n AI Workflow",
-      "Gemini AI",
-      "Instagram API Automation"
+      "n8n",
+      "Gemini AI & Hugging Face",
+      "Google Sheets"
     ],
-    tags: ["React (Vite)", "Capacitor", "Firebase", "n8n AI"],
+    tags: ["React (Vite)", "Capacitor", "Firebase", "n8n"],
     problem: "Distributors lacked a unified mobile storefront separating single-unit retail customer purchases from approved B2B dealer MOQ wholesale pricing.",
     problemPoints: [
       "Distributors lacked a unified mobile storefront separating single-unit retail customer purchases from approved B2B dealer MOQ wholesale pricing.",
@@ -180,49 +186,54 @@ export const projectsData = [
     isClient: false,
     title: "AI-Enabled Blockchain-Based Certificate Verification System",
     tagline: "Cryptographic credential verification with OCR tamper heatmap detection",
-    shortSummary: "Tamper-proof academic credential verification portal combining QR-linked blockchain hashes, IPFS metadata, EasyOCR text comparison, and OpenCV tamper heatmaps.",
-    description: "Academic & institutional credential verification platform utilizing SHA-256 blockchain hashes and IPFS decentralized storage, paired with an OpenCV & EasyOCR tamper heatmap engine that flags forged student names and altered grades.",
+    shortSummary: "A secure digital certificate verification platform combining private blockchain, IPFS storage, QR-based access, SHA-256 hashing, and OCR-based tampering analysis.",
+    description: "A secure digital certificate verification platform combining private blockchain, IPFS storage, QR-based access, SHA-256 hashing, and OCR-based tampering analysis.",
     url: "abc-verify.onrender.com",
     displayUrl: "abc-verify.onrender.com",
-    githubUrl: "https://github.com/suthankishore/abc-certificate-verification",
+    githubUrl: "https://github.com/suthankishore/certificate_verification_abc",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-    tech: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
+    tech: ["Python", "Flask", "EasyOCR", "OpenCV", "Blockchain", "IPFS"],
     fullTech: [
       "Python",
       "Flask",
+      "HTML, CSS, JavaScript",
+      "SQLite",
       "EasyOCR",
       "OpenCV",
-      "IPFS",
-      "Blockchain",
+      "IPFS-like Storage",
+      "Private Blockchain",
       "SHA-256",
-      "QR Verification",
-      "REST APIs",
-      "Render"
+      "QR Code Generation",
+      "PDF Generation (pdfkit / wkhtmltopdf)"
     ],
-    tags: ["Python", "Flask", "EasyOCR", "OpenCV", "IPFS", "Blockchain"],
-    problem: "Academic transcripts and degree certificates can be subtly edited using PDF editors to alter candidate names or grades, while traditional registrar verification forces employers and institutions to wait days or weeks for manual confirmation.",
+    tags: ["Python", "Flask", "EasyOCR", "OpenCV", "Blockchain", "IPFS"],
+    problem: "Academic certificates can be forged or modified using PDF editing tools. Manual certificate verification through educational institutions is time-consuming, and traditional verification methods lack reliable tamper detection and instant validation.",
     problemPoints: [
-      "Academic transcripts and degree certificates can be subtly altered using PDF editors to forge student names or grades.",
-      "Employers and institutions often wait days or weeks for manual registrar confirmation when validating candidate credentials.",
-      "Basic QR or hash-only checks fail to visually pinpoint which exact region of an uploaded certificate was tampered with."
+      "Academic certificates can be forged or modified using PDF editing tools.",
+      "Manual certificate verification through educational institutions is time-consuming.",
+      "Traditional verification methods lack reliable tamper detection and instant validation."
     ],
-    solution: "Architected a two-tier forensic verification platform in Python and Flask. Scanning the embedded QR code fetches immutable SHA-256 hashes and IPFS metadata on-chain, while an optional AI audit runs EasyOCR text diffing and OpenCV pixel analysis to highlight tampered regions in red.",
+    solution: "Developed a digital certificate verification platform using Python and Flask. Integrated private blockchain and SHA-256 hashing to maintain certificate integrity, implemented QR code and secure link-based access for certificate verification, and used IPFS-like storage to store certificate PDFs with unique content identifiers (CID).",
     solutionPoints: [
-      "Built a two-tier verification portal in Python and Flask combining QR-linked SHA-256 blockchain records and decentralized IPFS metadata.",
-      "Integrated an EasyOCR text comparison and OpenCV pixel tamper heatmap that highlights altered zones in red while marking untouched regions green."
+      "Developed a digital certificate verification platform using Python and Flask.",
+      "Integrated private blockchain and SHA-256 hashing to maintain certificate integrity.",
+      "Implemented QR code and secure link-based access for certificate verification.",
+      "Used IPFS-like storage to store certificate PDFs with unique content identifiers (CID)."
     ],
     features: [
-      "QR Code Credential Lookup: Instant scan retrieves the immutable IPFS CID and SHA-256 hash stored on-chain.",
-      "On-Chain Record Verification: Displays verified candidate name, issuing college, registration details, and cryptographic match status.",
-      "EasyOCR Text Diff Engine: Extracts text from uploaded candidate PDFs and compares every field against the blockchain record.",
-      "OpenCV Forensic Tamper Heatmap: Visually isolates altered zones (such as forged names) in red while confirming authentic areas in green.",
-      "Flask Verification API: Python backend orchestrating OCR extraction, hash validation, and real-time verdict reporting."
+      "Certificate Generation: Admin can enter student details and automatically generate PDF certificates.",
+      "QR Code Integration: Generates unique QR codes linked to certificate verification pages.",
+      "Blockchain Verification: Stores certificate hashes and validates records through blockchain.",
+      "IPFS Storage: Stores certificate documents and retrieves them using unique CIDs.",
+      "Student Portal: Allows students to access and download certificates through email and login.",
+      "OCR Text Extraction: Uses EasyOCR to extract certificate text for comparison.",
+      "Tampering Visualization: Uses image processing to highlight certificate differences."
     ],
     businessValue: [
-      "Seconds-Long Verification: Reduced institutional credential validation from days of manual checks to an instant automated scan.",
-      "Single-Field Forgery Detection: Caught subtle PDF name and grade edits that visual inspection often misses.",
-      "Visual Forensic Explainability: Gave verifiers both cryptographic SHA-256 proof and an intuitive green-vs-red tamper heatmap.",
-      "Tamper-Proof Decentralization: Stored immutable certificate metadata on IPFS to prevent single-point record manipulation."
+      "Faster Verification: Reduces manual certificate verification effort through automated validation.",
+      "Improved Security: SHA-256 hashing and blockchain help protect certificate integrity.",
+      "Easy Accessibility: QR codes and verification links provide convenient access.",
+      "Forgery Identification: Helps identify modified certificate information through hash and text comparison."
     ],
     demoType: "abc"
   },
@@ -235,48 +246,53 @@ export const projectsData = [
     categoryLabel: "CLIENT WORK • D2C COMMERCE",
     category: "CLIENT WORK",
     isClient: true,
-    title: "Madhuram Honey Store — D2C Storefront & WhatsApp Order Flow",
+    title: "Madhuram Honey — Brand Showcase & WhatsApp Ordering Website",
     tagline: "Direct-to-consumer organic honey storefront with frictionless checkout",
-    shortSummary: "Direct-to-consumer regional honey storefront featuring 5-step harvest transparency, 750ml bottle quantity pricing, delivery address modal, and automated WhatsApp order dispatch.",
-    description: "Clean, high-converting direct-to-consumer storefront for raw unprocessed forest honey. Eliminates complex checkout account logins by streamlining delivery details directly into a pre-filled, instant WhatsApp Business order dispatch.",
-    url: "madhuramhoney.in",
-    displayUrl: "madhuramhoney.in",
-    githubUrl: "https://github.com/suthankishore/madhuram-honey-storefront",
+    shortSummary: "A premium, mobile-responsive D2C storefront designed for Madhuram Honey, helping customers explore the brand, view product details, and place orders directly through WhatsApp without requiring account registration.",
+    description: "A premium, mobile-responsive D2C storefront designed for Madhuram Honey, helping customers explore the brand, view product details, and place orders directly through WhatsApp without requiring account registration.",
+    url: "https://suthankishore.github.io/Madhuram-honey/",
+    displayUrl: "suthankishore.github.io/Madhuram-honey",
+    githubUrl: "https://github.com/suthankishore/Madhuram-honey",
     image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=1200&q=80",
     tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "WhatsApp API"],
     fullTech: [
       "HTML5",
       "CSS3",
       "JavaScript (ES6+)",
-      "Responsive UI",
-      "WhatsApp Business API",
+      "Responsive Web Design",
+      "WhatsApp Click-to-Chat Integration",
       "Form Validation",
-      "Order Payload Formatting"
+      "Dynamic Order Calculation"
     ],
     tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "WhatsApp API"],
-    problem: "Regional D2C buyers frequently dropped off at complex multi-step payment gateways, while taking orders manually over chat led to missing pincodes, unverified quantities, and time-consuming back-and-forth before courier dispatch.",
+    problem: "Customers primarily relied on WhatsApp to enquire about products and place orders. Manual chat-based ordering could result in incomplete customer details, unclear quantities, and inconsistent delivery information, while the brand needed a professional online presence to showcase its honey products and communicate product quality and brand identity.",
     problemPoints: [
-      "Regional D2C shoppers frequently abandoned orders when forced through multi-step account logins and complex payment gateways.",
-      "Manual chat orders often arrived with missing delivery addresses, unverified pincodes, or unclear jar quantities.",
-      "First-time buyers needed clear proof of raw, unadulterated forest honey sourcing before placing multi-jar orders."
+      "Customers primarily relied on WhatsApp to enquire about products and place orders.",
+      "Manual chat-based ordering could result in incomplete customer details, unclear quantities, and inconsistent delivery information.",
+      "The brand needed a professional online presence to showcase its honey products and communicate product quality and brand identity."
     ],
-    solution: "Designed a mobile-first D2C storefront that builds buyer confidence through a 5-step harvest transparency timeline, calculates 750ml jar pricing dynamically, validates structured Tamil Nadu delivery details, and compiles an instant pre-formatted WhatsApp order payload.",
+    solution: "Designed a premium storefront with a natural visual identity to present Madhuram Honey professionally. Created a simplified product ordering experience with quantity selection and real-time total price calculation, and implemented a delivery details form that validates customer information and prepares a structured WhatsApp order message.",
     solutionPoints: [
-      "Designed a fast, mobile-first D2C storefront featuring a 5-step harvest transparency story and dynamic 750ml glass jar pricing.",
-      "Streamlined checkout into a validated Tamil Nadu delivery modal that compiles a structured, one-tap WhatsApp Business order payload."
+      "Designed a premium storefront with a natural visual identity to present Madhuram Honey professionally.",
+      "Created a simplified product ordering experience with quantity selection and real-time total price calculation.",
+      "Implemented a delivery details form that validates customer information and prepares a structured WhatsApp order message."
     ],
     features: [
-      "5-Step Harvest Transparency Strip: Visual storytelling covering Sourcing, Processing, Quality Testing, Glass Packing, and Doorstep Delivery.",
-      "750ml Glass Jar Pricing Stepper: Real-time quantity selector automatically calculating multi-bottle totals (₹650 × quantity).",
-      "Validated Delivery Checkout Modal: Captures Full Name, Phone Number, State, District, Locality, and Pincode without account signup.",
-      "Pre-Filled WhatsApp Order Dispatch: Compiles product, quantity, total amount, and complete address into a ready-to-send WhatsApp message.",
-      "Mobile-First D2C Layout: Lightweight static frontend engineered for instant loading on regional mobile connections."
+      "Premium Brand Storefront: Designed a visually engaging landing page showcasing the brand, product, and natural honey identity.",
+      "Brand & Harvest Storytelling: Dedicated sections highlighting the brand story, sourcing, quality, and product journey.",
+      "750ml Product Pricing: Interactive quantity selector with automatic price calculation (₹650 × quantity).",
+      "Delivery Address Form: Captures customer name, phone number, state, district, city, locality, street address, pincode, and optional landmark.",
+      "Dynamic Order Summary: Automatically updates product quantity and total price before checkout.",
+      "Pre-Filled WhatsApp Ordering: Generates a structured WhatsApp message containing product details, quantity, total amount, and customer delivery information.",
+      "Responsive User Interface: Responsive layouts designed for desktop and mobile devices.",
+      "Customer Trust Sections: Includes product highlights, reviews, FAQs, and brand information."
     ],
     businessValue: [
-      "Zero Checkout Friction: Replaced account-gated carts with direct WhatsApp order dispatch familiar to regional shoppers.",
-      "Error-Free Courier Dispatch: Structured address and pincode validation prevented incomplete delivery details.",
-      "Higher Buyer Trust: Transparent 5-step purity and sourcing presentation boosted confidence for 750ml glass jar orders.",
-      "Zero Gateway Overhead: Allowed the brand to confirm COD and UPI orders directly via WhatsApp Business."
+      "Simplified Ordering: Allows customers to place orders without account registration or a complex checkout process.",
+      "Organized Order Information: Sends customer and delivery details in a structured WhatsApp message.",
+      "Transparent Pricing: Customers can view the updated order total before proceeding to WhatsApp.",
+      "Improved Brand Presentation: Provides a dedicated online storefront to showcase products and build customer confidence.",
+      "Direct Customer Communication: Keeps order confirmation and further communication within WhatsApp."
     ],
     demoType: "honey"
   },
@@ -291,47 +307,54 @@ export const projectsData = [
     isClient: true,
     title: "Sidx — Video Editor & Visual Storyteller Portfolio",
     tagline: "Dark-mode high-impact portfolio for commercial video creators",
-    shortSummary: "Cinematic dark-mode portfolio platform for Sitharth VN featuring 350+ project metrics, live USA/UAE client timezone clocks, filterable showreel lightbox, and direct WhatsApp inquiry.",
-    description: "Bespoke digital home for an international video editor serving creators in the USA and UAE. Features live multi-timezone clocks, categorized video showreel lightboxes, workflow breakdowns, and WhatsApp consultation booking.",
-    url: "sidxedithouse.vercel.app",
-    displayUrl: "sidxedithouse.vercel.app",
-    githubUrl: "https://github.com/suthankishore/sidx-portfolio",
+    shortSummary: "Cinematic dark-mode portfolio website featuring a custom purple visual identity, responsive hero design, professional profile showcase, categorized video gallery, global collaboration section, and direct client contact integration.",
+    description: "Cinematic dark-mode portfolio website featuring a custom purple visual identity, responsive hero design, professional profile showcase, categorized video gallery, global collaboration section, and direct client contact integration.",
+    url: "https://suthankishore.github.io/Sidx-Edithouse/",
+    displayUrl: "suthankishore.github.io/Sidx-Edithouse",
+    githubUrl: "https://github.com/suthankishore/Sidx-Edithouse",
     image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
-    tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "Tailwind CSS"],
+    tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "Video Lightbox"],
     fullTech: [
       "HTML5",
       "CSS3",
       "JavaScript (ES6+)",
-      "Tailwind CSS",
-      "Live Timezone Clocks",
-      "Video Lightbox",
-      "WhatsApp Integration",
-      "Vercel"
+      "Responsive Web Design",
+      "CSS Animations & Glassmorphism",
+      "JavaScript Video Lightbox",
+      "Timezone API / Intl.DateTimeFormat",
+      "WhatsApp Integration"
     ],
-    tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "Tailwind CSS"],
-    problem: "Prospective international clients across the USA and UAE struggled to evaluate editing versatility across YouTube, Reels, and Wedding formats quickly or gauge real-time timezone overlap before requesting project quotes.",
+    tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "Video Lightbox"],
+    problem: "There was no dedicated professional website to showcase video editing projects and creative skills. Video samples needed better organization across YouTube, Reels, and Wedding categories, while professional experience, editing tools, and direct client contact needed a centralized showcase.",
     problemPoints: [
-      "International creators in the USA and UAE struggled to quickly browse editing samples by format (YouTube, Reels, Wedding).",
-      "Prospective overseas clients had no quick way to check live timezone overlap before scheduling project calls.",
-      "Static social links failed to showcase 350+ delivered projects, editing tools, and turnaround quality in one place."
+      "No dedicated professional website to showcase video editing projects and creative skills.",
+      "Video samples needed better organization across YouTube, Reels, and Wedding categories.",
+      "Professional experience, editing software, and completed projects needed a centralized showcase.",
+      "Potential clients needed a simple way to contact the video editor."
     ],
-    solution: "Crafted a high-contrast dark editorial portfolio with live dual USA/UAE client clocks, category-filterable showreels inside a fast video lightbox, social proof counters for 350+ delivered edits, and one-tap WhatsApp brief routing.",
+    solution: "Designed a cinematic black-and-purple portfolio with custom typography, visual effects, and responsive layouts. Created a categorized video portfolio with thumbnails and preview playback, added About, Statistics, Global Collaboration, and Editing Tools sections, and integrated direct WhatsApp contact.",
     solutionPoints: [
-      "Crafted a high-contrast dark editorial portfolio tailored for international creator clients with real-time USA (ET) and UAE (GST) clocks.",
-      "Built a category-filterable showreel lightbox (YouTube, Reels, Wedding) paired with direct WhatsApp and Instagram inquiry routing."
+      "Designed a cinematic black-and-purple portfolio with custom typography, visual effects, and responsive layouts.",
+      "Created a categorized video portfolio with project thumbnails and video preview functionality.",
+      "Added dedicated About, Statistics, Global Collaboration, and Editing Tools sections.",
+      "Integrated direct WhatsApp contact for project inquiries."
     ],
     features: [
-      "Editorial Hero & Proof Metrics: Highlights 4+ years of experience, 25+ clients, and 350+ delivered video edits above the fold.",
-      "Live Global Client Clocks: Real-time USA (ET) and UAE (GST) timezone cards showcasing international collaboration readiness.",
-      "Filterable Showreel Lightbox: Instant switching across ALL, YOUTUBE, REELS, and WEDDING categories with inline playback preview.",
-      "Post-Production Stack Showcase: Displays core creative suite proficiency across Premiere Pro, After Effects, DaVinci Resolve, and Photoshop.",
-      "Direct Lead Conversion Flow: One-tap WhatsApp, Instagram, and YouTube channels structured for fast project quote requests."
+      "Cinematic Hero Section: Custom background imagery, bold typography, and prominent call-to-action buttons.",
+      "Profile & Experience Showcase: About section featuring profile imagery, professional introduction, and experience statistics.",
+      "Global Collaboration: India, USA, and UK country displays with timezone information.",
+      "Filterable Video Portfolio: Project filtering across ALL, YOUTUBE, REELS, and WEDDING categories.",
+      "Video Preview Experience: Custom project thumbnails and video playback interactions.",
+      "Editing Tools Showcase: Premiere Pro, After Effects, DaVinci Resolve, and Photoshop.",
+      "Direct Contact Integration: WhatsApp connectivity for project inquiries.",
+      "Responsive Design: Optimized desktop and mobile layouts with consistent cinematic styling."
     ],
     businessValue: [
-      "International Client Positioning: Helped present the creator's brand professionally to higher-ticket prospects in the USA and UAE.",
-      "Faster Portfolio Evaluation: Format-specific showreel filters let clients immediately inspect relevant YouTube, Reels, or Wedding edits.",
-      "Reduced Inquiry Friction: Clear timezone visibility and direct WhatsApp links streamlined inbound quote conversations.",
-      "Fast Media Delivery: Lightweight responsive architecture hosted on Vercel for smooth browsing across desktop and mobile."
+      "Professional Online Presence: Established a dedicated digital portfolio for showcasing the video editor's creative identity.",
+      "Organized Project Discovery: Category-based browsing makes it easier to explore different editing formats.",
+      "Clear Skill Presentation: Experience statistics and editing tools provide a quick overview of professional capabilities.",
+      "Accessible Communication: Direct WhatsApp integration simplifies client inquiries.",
+      "Cross-Device Experience: Responsive layouts provide a consistent portfolio experience across desktop and mobile."
     ],
     demoType: "sidx"
   },
@@ -346,46 +369,55 @@ export const projectsData = [
     isClient: false,
     title: "Soleva — Brand Footwear E-Commerce Platform",
     tagline: "Performance shoe retail web application with persistent state",
-    shortSummary: "Full-featured single-brand footwear e-commerce platform with category filtering, UK size selection, member wishlist sync, promo-enabled shopping bag, and 4-stage order tracking.",
-    description: "Modern athletic and casual footwear shopping application featuring multi-criteria category filtering, UK/US shoe size matrices, local storage wishlist persistence, promo code discounts, and simulated 4-stage tracking.",
-    url: "soleva-listen.netlify.app",
-    displayUrl: "soleva-listen.netlify.app",
-    githubUrl: "https://github.com/suthankishore/soleva-footwear-app",
+    shortSummary: "A responsive, single-brand footwear e-commerce frontend designed to provide a smooth and user-friendly online shopping experience. Users can browse footwear collections, select sizes and colours, manage their wishlist and shopping cart, and complete a demo checkout process.",
+    description: "A responsive, single-brand footwear e-commerce frontend designed to provide a smooth and user-friendly online shopping experience. Users can browse footwear collections, select sizes and colours, manage their wishlist and shopping cart, and complete a demo checkout process.",
+    url: "https://soleva-foters.netlify.app/",
+    displayUrl: "soleva-foters.netlify.app",
+    githubUrl: "https://github.com/suthankishore/soleva-ecommerce",
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
-    tech: ["React", "JavaScript (ES6+)", "CSS3", "REST APIs"],
+    tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "Bootstrap 5"],
     fullTech: [
-      "React.js",
-      "JavaScript (ES6+)",
+      "HTML5",
       "CSS3",
-      "Persistent State",
-      "REST APIs",
-      "Promo Code Validation",
+      "JavaScript (ES6+)",
+      "Bootstrap 5",
+      "Browser LocalStorage",
+      "JSON & DOM State",
+      "Git & GitHub",
       "Netlify"
     ],
-    tags: ["React", "JavaScript (ES6+)", "CSS3", "REST APIs"],
-    problem: "Single-brand footwear shoppers need frictionless UK size selection, persistent wishlists across sessions, real-time promo code validation, and clear post-checkout delivery visibility without sluggish page reloads.",
+    tags: ["HTML5", "CSS3", "JavaScript (ES6+)", "Bootstrap 5"],
+    problem: "Customers need a simple and convenient way to explore different footwear collections in one place. Managing product selections, wishlist items, and shopping cart details should be easy and organised, and users should be able to review their orders and check their order status.",
     problemPoints: [
-      "Single-brand footwear shoppers expect instant category browsing, clear UK size selection, and live discount validation without page reloads.",
-      "Managing persistent wishlists, cart quantities, and member addresses cleanly on the client side requires structured state architecture.",
-      "Post-checkout buyers often lack transparent visibility into order confirmation, packing, shipping, and delivery stages."
+      "Customers need a simple and convenient way to explore different footwear collections in one place.",
+      "Managing product selections, wishlist items, and shopping cart details should be easy and organised.",
+      "Users should be able to review their orders and check their order status."
     ],
-    solution: "Built a modular React storefront with instant Sports/Formal/Casual filtering, interactive UK 7–11 size pickers, persistent member wishlists, live coupon calculation (SOLEVA10), and a 4-stage order tracking pipeline.",
+    solution: "Developed SOLEVA, a responsive footwear e-commerce frontend with a clean and modern shopping interface. Implemented product browsing, category filtering, size and colour selection, wishlist, and cart management, using browser LocalStorage to maintain demo user data, shopping cart, wishlist, orders, and theme preferences.",
     solutionPoints: [
-      "Built a modular React footwear storefront featuring Sports, Formal, and Casual category filters, UK 7–11 size pickers, and persistent wishlists.",
-      "Implemented an authenticated member dashboard, live promo code calculation (SOLEVA10), and a 4-stage live shipment progress tracker."
+      "Developed SOLEVA, a responsive footwear e-commerce frontend with a clean and modern shopping interface.",
+      "Implemented product browsing, category filtering, size and colour selection, wishlist, and cart management.",
+      "Used browser LocalStorage to maintain demo user data, shopping cart, wishlist, orders, and theme preferences."
     ],
     features: [
-      "Multi-Category Footwear Catalog: Instant filtering across ALL, SPORTS, FORMAL, and CASUAL lines with persistent wishlist toggles.",
-      "Product Detail & UK Size Selector: Interactive UK 7–11 size matrix with colorway details and free-delivery threshold indicators.",
-      "Member Account & Wishlist Sync: Authenticated user dashboard managing saved addresses, wishlist items, and order history.",
-      "Express Bag & Promo Checkout: Live subtotal calculation with toggleable SOLEVA10 (-10%) coupon discount and COD/UPI selection.",
-      "4-Stage Order Tracker: Visual post-purchase timeline tracking Confirmed, Packed, Shipped, and Delivered milestones."
+      "Product Browsing: Explore Sports, Formal, Casual, and Streetwear footwear collections.",
+      "Category Filtering: Find products based on footwear categories.",
+      "Product Selection: View product details and select available shoe sizes and colours.",
+      "Wishlist Management: Add and manage favourite products with user-specific LocalStorage persistence.",
+      "Shopping Cart: Add products, update quantities, and manage cart items.",
+      "Promo Code: Apply the SOLEVA10 coupon and calculate the discount in the frontend.",
+      "Checkout: Review order details and complete the demo checkout flow with available payment-method selection.",
+      "Order Management: View placed orders and their displayed delivery statuses.",
+      "User Authentication: Frontend-based demo login and registration functionality.",
+      "Theme Support: Switch between light and dark themes with saved preferences.",
+      "Responsive Design: Optimised layouts for desktop, tablet, and mobile devices."
     ],
     businessValue: [
-      "Complete End-to-End D2C Flow: Demonstrated full shopping lifecycle from product discovery and sizing to shipment tracking.",
-      "Zero-Reload State Transitions: Smooth React state updates kept filtering, wishlist toggling, and promo calculation instantaneous.",
-      "API-Ready Frontend Architecture: Modular product, cart, and order components structured for drop-in backend integration.",
-      "Conversion-Focused Checkout UX: Transparent discount breakdowns and express address selection reduced checkout steps."
+      "Demonstrates a complete frontend e-commerce shopping workflow.",
+      "Provides an organised product discovery and shopping experience.",
+      "Demonstrates practical implementation of user-specific data persistence using LocalStorage.",
+      "Improves understanding of frontend development concepts, including DOM manipulation, event handling, data management, and responsive UI design.",
+      "Provides a foundation for future integration with backend APIs, databases, secure authentication, and real payment gateways."
     ],
     demoType: "soleva"
   }

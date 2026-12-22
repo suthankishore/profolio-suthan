@@ -188,21 +188,21 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
     : projectsData.filter((p) => p.type === 'client');
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-20 space-y-12 sm:space-y-16">
+    <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-20 space-y-8 sm:space-y-16">
       {/* Header & 2-Tab Clean Filter Bar */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-borderDark pb-6">
-        <div className="space-y-2">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 md:gap-6 border-b border-borderDark md:pb-6">
+        <div className="space-y-2 text-center md:text-left">
           <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-iceWhite uppercase">
             Featured Projects<span className="text-crimson">.</span>
           </h1>
         </div>
 
         {/* 2-Tab Filter Bar */}
-        <div className="flex items-center gap-6 font-mono text-xs uppercase tracking-wider">
+        <div className="w-full md:w-auto grid grid-cols-2 md:flex md:items-center gap-3 md:gap-6 font-mono text-xs uppercase tracking-wider">
           <button
             id="filter-all"
             onClick={() => setActiveFilter('all')}
-            className={`pb-2 border-b-2 transition-all cursor-pointer ${
+            className={`pb-2 border-b-2 text-center md:text-left transition-all cursor-pointer ${
               activeFilter === 'all'
                 ? 'border-crimson text-crispWhite font-semibold'
                 : 'border-transparent text-mutedSilver hover:text-crispWhite'
@@ -213,7 +213,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
           <button
             id="filter-client"
             onClick={() => setActiveFilter('client')}
-            className={`pb-2 border-b-2 transition-all cursor-pointer ${
+            className={`pb-2 border-b-2 text-center md:text-left transition-all cursor-pointer ${
               activeFilter === 'client'
                 ? 'border-crimson text-crispWhite font-semibold'
                 : 'border-transparent text-mutedSilver hover:text-crispWhite'
@@ -225,7 +225,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
       </div>
 
       {/* Primary 2-Column Project Cards Grid */}
-      <div id="projects-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+      <div id="projects-grid" className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7">
         {filteredProjects.map((project, idx) => (
           <Reveal key={`${activeFilter}-${project.id}`} delay={(idx % 2) * 45} className="h-full">
             <article
@@ -234,7 +234,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
             >
             {/* Top Image Preview Frame */}
             {projectHeroImages[project.id] ? (
-              <div className="relative w-full h-52 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
+              <div className="relative w-full h-44 sm:h-56 bg-[#090909] border-b border-borderDark overflow-hidden">
                 {/* Black & White Image with Smooth Color on Hover */}
                 <div className="w-full h-full card-thumb-scale overflow-hidden">
                   <img
@@ -263,10 +263,10 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
             )}
 
             {/* Card Details */}
-            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
-                {/* Top Badge Row: Right-aligned Live Status Capsule */}
-                <div className="flex items-center justify-end font-mono text-xs">
+                {/* Top Badge Row: Left-aligned on mobile, right-aligned on desktop */}
+                <div className="flex items-center justify-start sm:justify-end font-mono text-xs">
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase transition-colors ${
                       project.type === 'client'
@@ -290,18 +290,18 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                 </p>
               </div>
 
-              <div className="pt-3.5 border-t border-borderDark flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-3.5 border-t border-borderDark flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {project.tech.slice(0, 4).map((t, idx) => (
                     <span
                       key={idx}
-                      className="font-mono text-[10px] sm:text-[11px] text-silver/90 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap transition-colors"
+                      className="font-mono text-[10px] sm:text-[11px] text-silver/90 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap transition-colors"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="w-full sm:w-auto justify-center px-3.5 py-2 sm:py-1.5 rounded-lg bg-crimson group-hover:bg-[#e01b1a] text-crispWhite border border-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-[0_2px_12px_rgba(212,21,20,0.28)] group-hover:shadow-[0_0_20px_rgba(212,21,20,0.55)] shrink-0">
+                <span className="w-full sm:w-auto justify-center px-3.5 py-2.5 sm:py-1.5 rounded-lg bg-crimson group-hover:bg-[#e01b1a] text-crispWhite border border-crimson font-mono text-xs font-semibold flex items-center gap-1.5 transition-all duration-300 shadow-[0_2px_12px_rgba(212,21,20,0.28)] group-hover:shadow-[0_0_20px_rgba(212,21,20,0.55)] shrink-0">
                   <span>Explore Live UI</span>
                   <span className="group-hover:translate-x-1 group-hover:scale-110 transition-transform duration-300 font-bold">→</span>
                 </span>
@@ -315,16 +315,16 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
       {/* =================================================================== */}
       {/* STANDALONE ACTIVE BUILDS SECTION (07 KALKIEDU & 08 FIELDORA)        */}
       {/* =================================================================== */}
-      <section id="active-builds-section" ref={activeBuildsRef} className="space-y-8 pt-6">
+      <section id="active-builds-section" ref={activeBuildsRef} className="space-y-6 sm:space-y-8 pt-2 sm:pt-6">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-borderDark pb-5">
-            <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 border-b border-borderDark pb-4 sm:pb-5">
+            <div className="text-center sm:text-left">
               <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-iceWhite uppercase">
                 Active Builds<span className="text-crimson">.</span>
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+            <div className="inline-flex items-center justify-center sm:justify-end gap-2 font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
               <span className="w-2 h-2 rounded-full bg-crimson crimson-pulse"></span>
               <span>CURRENTLY IN DEVELOPMENT</span>
             </div>
@@ -335,7 +335,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
           
           {/* 07 // KalkiEdu */}
           <Reveal delay={30} className="h-full">
-          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
+          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-4 sm:p-7 flex flex-col justify-between space-y-5 sm:space-y-6 transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-end font-mono text-xs">
                 <span className="px-2.5 py-1 rounded-md bg-crimson/15 border border-crimson/40 text-crimson text-[10px] font-bold">
@@ -391,7 +391,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
 
           {/* 08 // Fieldora */}
           <Reveal delay={60} className="h-full">
-          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-5 sm:p-7 flex flex-col justify-between space-y-6 transition-colors">
+          <article className="h-full rounded-2xl border border-borderDark hover:border-crimson/70 bg-surface p-4 sm:p-7 flex flex-col justify-between space-y-5 sm:space-y-6 transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-end font-mono text-xs">
                 <span className="px-2.5 py-1 rounded-md bg-crimson/15 border border-crimson/40 text-crimson text-[10px] font-bold">

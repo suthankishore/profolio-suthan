@@ -211,9 +211,9 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
       {/* ========================================================== */}
       {/* 03 // FEATURED PROJECTS */}
       {/* ========================================================== */}
-      <section id="featured-projects-section" className="py-14 sm:py-20 lg:py-28 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section id="featured-projects-section" className="py-12 sm:py-20 lg:py-28 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <div className="text-center mb-12 sm:mb-16">
+          <div className="text-center mb-8 sm:mb-16">
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-iceWhite tracking-tight uppercase">
               Featured Projects<span className="text-crimson">.</span>
             </h2>
@@ -224,7 +224,7 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
         </Reveal>
 
         {/* 2x2 Grid of Top 4 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {top4Projects.map((project, idx) => (
             <Reveal key={project.id} delay={(idx % 2) * 45} className="h-full">
               <ProjectCard
@@ -238,7 +238,7 @@ export default function HomeView({ onNavigateToProjects, onNavigateToAbout, onOp
 
         {/* Bottom Archive CTA Bar */}
         <Reveal delay={45}>
-          <div className="mt-12 text-center">
+          <div className="mt-8 sm:mt-12 text-center">
             <button
               onClick={onNavigateToProjects}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-surface hover:bg-crimson text-iceWhite hover:text-crispWhite font-mono font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl border border-borderBright hover:border-crimson transition-all duration-300 group shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:shadow-[0_0_28px_rgba(212,21,20,0.45)]"

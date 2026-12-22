@@ -631,8 +631,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'Thatha Patti POS Auto-Demo Resumed' : 'Auto-Demo Paused — Click menu items or step pills to interact');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${posState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${posState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -652,8 +652,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 key={s.num}
                 onClick={() => setPosState(p => ({ ...p, step: s.num, autoPlay: false }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${posState.step === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -662,7 +662,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Step Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {posState.step === 1 && (
               <div className="animate-step grid grid-cols-1 md:grid-cols-12 gap-3">
                 {/* Left Menu Grid (7 cols) */}
@@ -769,8 +769,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <button
                     onClick={() => setPosState(p => ({ ...p, paymentMethod: 'CASH', autoPlay: false }))}
                     className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${posState.paymentMethod === 'CASH'
-                        ? 'border-crimson bg-crimson/15 text-crispWhite'
-                        : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
+                      ? 'border-crimson bg-crimson/15 text-crispWhite'
+                      : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
                       }`}
                   >
                     💵 CASH
@@ -778,8 +778,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <button
                     onClick={() => setPosState(p => ({ ...p, paymentMethod: 'UPI', autoPlay: false }))}
                     className={`py-2.5 px-3 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${posState.paymentMethod === 'UPI'
-                        ? 'border-crimson bg-crimson/15 text-crispWhite'
-                        : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
+                      ? 'border-crimson bg-crimson/15 text-crispWhite'
+                      : 'border-borderDark bg-obsidian text-mutedSilver hover:text-silver'
                       }`}
                   >
                     📲 UPI QR / VPA
@@ -978,8 +978,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'V2 Studio Auto-Film Resumed' : 'Studio Film Paused — Click any stage or page arrow to interact');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${studioState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${studioState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -1004,8 +1004,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   albumSpreadIdx: s.num === 6 ? 0 : p.albumSpreadIdx
                 }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${studioState.stage === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -1014,7 +1014,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {studioState.stage === 1 && (
               <div className="animate-step font-mono space-y-3">
                 <div className="flex items-center justify-between border-b border-borderDark pb-2">
@@ -1325,8 +1325,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'Madhuram Honey Auto-Demo Resumed' : 'Auto-Demo Paused — Adjust bottle quantity or test checkout steps');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${honeyState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${honeyState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -1346,8 +1346,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 key={s.num}
                 onClick={() => setHoneyState(p => ({ ...p, step: s.num, autoPlay: false }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${honeyState.step === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -1356,7 +1356,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {honeyState.step === 1 && (
               <div className="animate-step font-mono space-y-3">
                 <div className="flex items-center justify-between border-b border-borderDark pb-2">
@@ -1570,8 +1570,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'ABC Verification Auto-Demo Resumed' : 'Auto-Demo Paused — Click any step or toggle Original vs Fake PDF');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${abcState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${abcState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -1591,8 +1591,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 key={s.num}
                 onClick={() => setAbcState(p => ({ ...p, step: s.num, autoPlay: false }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${abcState.step === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -1601,7 +1601,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {abcState.step === 1 && (
               <div className="animate-step font-mono space-y-3">
                 <div className="flex items-center justify-between border-b border-borderDark pb-2">
@@ -1748,8 +1748,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <button
                     onClick={toggleAbcTamperMode}
                     className={`px-2.5 py-1 rounded border text-[10px] font-bold uppercase cursor-pointer transition-colors ${isFake
-                        ? 'border-crimson bg-crimson/20 text-crispWhite hover:bg-crimson'
-                        : 'border-emerald-500 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-600 hover:text-white'
+                      ? 'border-crimson bg-crimson/20 text-crispWhite hover:bg-crimson'
+                      : 'border-emerald-500 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-600 hover:text-white'
                       }`}
                   >
                     {isFake ? 'Mode: FAKE NAME PDF (Test Original)' : 'Mode: ORIGINAL PDF (Test Fake Name)'}
@@ -1832,8 +1832,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'Sidx Portfolio Auto-Demo Resumed' : 'Auto-Demo Paused — Click any step or reel filter to interact');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${sidxState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${sidxState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -1853,8 +1853,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 key={s.num}
                 onClick={() => setSidxState(p => ({ ...p, step: s.num, autoPlay: false }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${sidxState.step === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -1863,7 +1863,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {sidxState.step === 1 && (
               <div className="animate-step font-mono space-y-3">
                 <div className="flex items-center justify-between border-b border-borderDark pb-2">
@@ -1963,8 +1963,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                         key={cat}
                         onClick={() => setSidxState(p => ({ ...p, reelFilter: cat, autoPlay: false }))}
                         className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${sidxState.reelFilter === cat
-                            ? 'bg-crimson text-crispWhite font-bold'
-                            : 'bg-[#111111] text-mutedSilver border border-borderDark'
+                          ? 'bg-crimson text-crispWhite font-bold'
+                          : 'bg-[#111111] text-mutedSilver border border-borderDark'
                           }`}
                       >
                         {cat}
@@ -2089,8 +2089,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 notify(nextPlay ? 'Soleva Storefront Auto-Demo Resumed' : 'Auto-Demo Paused — Click sizes, wishlist hearts, or checkout steps');
               }}
               className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${solevaState.autoPlay
-                  ? 'border-crimson bg-crimson/15 text-crispWhite'
-                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                ? 'border-crimson bg-crimson/15 text-crispWhite'
+                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                 }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${solevaState.autoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
@@ -2110,8 +2110,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 key={s.num}
                 onClick={() => setSolevaState(p => ({ ...p, step: s.num, autoPlay: false }))}
                 className={`shrink-0 px-2.5 py-1 rounded font-mono text-[10px] transition-all cursor-pointer ${solevaState.step === s.num
-                    ? 'bg-crimson text-crispWhite font-semibold'
-                    : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
+                  ? 'bg-crimson text-crispWhite font-semibold'
+                  : 'bg-[#111111] text-mutedSilver hover:text-silver border border-borderDark'
                   }`}
               >
                 {s.label}
@@ -2120,7 +2120,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* Active Viewport */}
-          <div className="p-4 sm:p-5 bg-obsidian min-h-[300px] flex flex-col justify-center">
+          <div className="p-3.5 md:p-5 bg-obsidian h-[340px] md:h-auto md:min-h-[300px] overflow-y-auto md:overflow-visible flex flex-col justify-start md:justify-center">
             {solevaState.step === 1 && (
               <div className="animate-step font-mono space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-2">
@@ -2134,8 +2134,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                         key={cat}
                         onClick={() => setSolevaState(p => ({ ...p, category: cat, autoPlay: false }))}
                         className={`px-2 py-0.5 rounded text-[9px] cursor-pointer ${solevaState.category === cat
-                            ? 'bg-crimson text-crispWhite font-bold'
-                            : 'bg-[#111111] text-mutedSilver border border-borderDark'
+                          ? 'bg-crimson text-crispWhite font-bold'
+                          : 'bg-[#111111] text-mutedSilver border border-borderDark'
                           }`}
                       >
                         {cat}
@@ -2215,8 +2215,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                             key={sz}
                             onClick={() => setSolevaState(p => ({ ...p, selectedSize: sz, autoPlay: false }))}
                             className={`w-7 h-7 rounded border font-bold cursor-pointer ${solevaState.selectedSize === sz
-                                ? 'border-crimson bg-crimson text-crispWhite'
-                                : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                              ? 'border-crimson bg-crimson text-crispWhite'
+                              : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
                               }`}
                           >
                             {sz}
@@ -2291,8 +2291,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   <button
                     onClick={toggleSolevaPromo}
                     className={`px-2 py-0.5 rounded border text-[9px] font-bold cursor-pointer ${solevaState.promoApplied
-                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-                        : 'border-borderDark bg-[#111111] text-silver'
+                      ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
+                      : 'border-borderDark bg-[#111111] text-silver'
                       }`}
                   >
                     {solevaState.promoApplied ? 'SOLEVA10 APPLIED (-10%)' : 'APPLY SOLEVA10'}
@@ -2403,13 +2403,13 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2A2A2A]"></span>
                 <span className="w-2.5 h-2.5 rounded-full bg-crimson"></span>
               </div>
-              <span className="font-mono text-[11px] text-silver bg-obsidian border border-borderDark px-2.5 py-0.5 rounded">
+              <span className="font-mono text-[10px] md:text-[11px] text-silver bg-obsidian border border-borderDark px-2 md:px-2.5 py-0.5 rounded truncate max-w-[175px] md:max-w-none">
                 aquapure-deck // slide-{aquapureSlide + 1}.png
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <span className="font-mono text-[11px] text-silver tracking-wider">
+            <div className="flex items-center gap-2 md:gap-2.5 shrink-0">
+              <span className="font-mono text-[11px] text-silver tracking-wider whitespace-nowrap">
                 <span className="text-crimson font-bold">{aquapureSlide + 1}</span>
                 {' / '}
                 {aquapureSlides.length}
@@ -2417,11 +2417,10 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
               <button
                 type="button"
                 onClick={() => setAquapureAutoPlay((p) => !p)}
-                className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 ${
-                  aquapureAutoPlay
-                    ? 'border-crimson bg-crimson/15 text-crispWhite'
-                    : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
-                }`}
+                className={`font-mono text-[10px] tracking-wider uppercase px-2 md:px-2.5 py-1 rounded border transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${aquapureAutoPlay
+                  ? 'border-crimson bg-crimson/15 text-crispWhite'
+                  : 'border-borderDark bg-obsidian text-silver hover:border-crispWhite'
+                  }`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${aquapureAutoPlay ? 'bg-crimson animate-ping' : 'bg-silver'}`}></span>
                 <span>{aquapureAutoPlay ? 'AUTO: 2S' : 'PAUSED'}</span>
@@ -2479,11 +2478,10 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                     aria-label={`Go to slide ${idx + 1}`}
                     aria-selected={isActive}
                     onClick={() => goToSlide(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      isActive
-                        ? 'w-6 bg-crimson'
-                        : 'w-2 bg-borderBright hover:bg-silver'
-                    }`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${isActive
+                      ? 'w-6 bg-crimson'
+                      : 'w-2 bg-borderBright hover:bg-silver'
+                      }`}
                   />
                 );
               })}
@@ -2522,15 +2520,15 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           }`}
       >
         {/* Main Single-Scroll Editorial Case Study Content */}
-        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-16 space-y-0">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pb-10 md:pb-16 space-y-0">
           {/* Above-the-Fold Full-Viewport Hero Wrapper */}
-          <div className="min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-5 pb-6 sm:pt-6 sm:pb-8">
+          <div className="md:min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-5 pb-6 md:pt-6 md:pb-8">
             {/* Clean Top Navigation Bar: Top-Left Back Pill */}
             <div className="flex items-center justify-start border-b border-borderDark/70 pb-4">
               <button
                 onClick={handleClose}
                 aria-label="Back to All Projects"
-                className="h-9 inline-flex items-center gap-2 px-3.5 rounded-lg border border-borderSubtle hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs font-medium text-crispWhite transition-all cursor-pointer group shadow-sm"
+                className="h-9 inline-flex items-center gap-2 px-3.5 rounded-lg border border-borderSubtle hover:border-crimson bg-surface hover:bg-[#141414] font-mono text-xs font-medium text-crispWhite transition-all cursor-pointer group shadow-sm whitespace-nowrap"
               >
                 <span className="text-crimson font-bold transition-transform group-hover:-translate-x-0.5">←</span>
                 <span>All Projects</span>
@@ -2538,29 +2536,29 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
             </div>
 
             {/* SECTION 1 (ABOVE THE FOLD): LEFT TITLE/DESC/STACK | RIGHT UI */}
-            <div className="flex-1 flex items-center py-8">
-              <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="flex-1 flex items-center py-6 md:py-8">
+              <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-10 items-center">
 
                 {/* Left: Category + Title + Desc + Core Tech Stack + Crimson Live Demo CTA (5 cols) */}
-                <div className="lg:col-span-5 space-y-6">
+                <div className="lg:col-span-5 space-y-5 md:space-y-6">
                   <div className="space-y-3.5">
-                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase px-3 py-1 rounded-md bg-crimson/10 border border-crimson/40 text-crimson font-semibold">
+                    <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] tracking-[0.16em] uppercase px-3 py-1 rounded-md bg-crimson/10 border border-crimson/40 text-crimson font-semibold">
                       <span className="w-1.5 h-1.5 rounded-full bg-crimson"></span>
                       <span>{project.categoryLabel || `${project.category || 'CLIENT WORK'} • FULL-STACK`}</span>
                     </span>
 
-                    <h3 id="modal-title" className="font-sans font-bold text-2xl sm:text-4xl tracking-tight text-crispWhite leading-tight">
+                    <h3 id="modal-title" className="font-sans font-bold text-2xl md:text-4xl tracking-tight text-crispWhite leading-[1.22] md:leading-tight">
                       {project.title}
                     </h3>
 
-                    <p className="font-sans text-sm sm:text-base text-silver leading-relaxed">
+                    <p className="font-sans text-sm md:text-base text-silver leading-relaxed">
                       {project.shortSummary || project.description || project.tagline}
                     </p>
 
                     {/* Core Engineering Tech Stack Pills */}
                     <div className="flex flex-wrap gap-2 pt-1">
                       {(project.tech || project.tags || []).slice(0, 4).map((t, idx) => (
-                        <span key={idx} className="font-mono text-xs text-silver px-3 py-1 rounded-md bg-surface border border-borderDark">
+                        <span key={idx} className="font-mono text-[11px] md:text-xs text-silver px-2.5 md:px-3 py-1 rounded-md bg-surface border border-borderDark">
                           {t}
                         </span>
                       ))}
@@ -2569,38 +2567,40 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
 
                   {/* Dual Action Buttons (Mobile App APK & Admin Panel for AquaPure; Live Demo & GitHub for others) */}
                   {normId === 'aquapure' ? (
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                      <button
-                        type="button"
+                    <div className="flex flex-wrap items-center gap-2.5 md:gap-3 pt-2 md:pt-1">
+                      <a
+                        href={project.apkUrl || 'https://drive.google.com/file/d/1RwhusZOoefhyDS0fe_UmuSwiuMmlr2Zj/view?usp=sharing'}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         data-sfx-button="true"
-                        onClick={() => {
-                          setAquapureSlideError(false);
-                          setAquapureSlide(1);
-                          notify('Opened AquaPure Android Mobile App (APK) Slide');
-                          document.getElementById('modal-live-stage')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        onClick={(e) => {
+                          e.preventDefault();
+                          notify('Opening AquaPure Android APK (Google Drive) ↗');
+                          window.open(project.apkUrl || 'https://drive.google.com/file/d/1RwhusZOoefhyDS0fe_UmuSwiuMmlr2Zj/view?usp=sharing', '_blank');
                         }}
-                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                        className="group flex-1 min-w-0 md:min-w-[150px] whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 md:px-5 py-2.5 md:py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
                       >
                         <span>Mobile App (APK)</span>
                         <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                      </button>
-                      <button
-                        type="button"
+                      </a>
+                      <a
+                        href={project.adminUrl || project.url || 'https://aquapure-amber.vercel.app/'}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         data-sfx-button="true"
-                        onClick={() => {
-                          setAquapureSlideError(false);
-                          setAquapureSlide(3);
-                          notify('Opened AquaPure Vercel Admin Panel Slide');
-                          document.getElementById('modal-live-stage')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        onClick={(e) => {
+                          e.preventDefault();
+                          notify('Opening AquaPure Admin Panel ↗');
+                          window.open(project.adminUrl || project.url || 'https://aquapure-amber.vercel.app/', '_blank');
                         }}
-                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                        className="group flex-1 min-w-0 md:min-w-[150px] whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 md:px-5 py-2.5 md:py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
                       >
                         <span>Admin Panel</span>
                         <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                      </button>
+                      </a>
                     </div>
                   ) : (
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 md:gap-3 pt-2 md:pt-1">
                       <a
                         href={project.url?.startsWith('http') ? project.url : `https://${project.url}`}
                         target="_blank"
@@ -2611,7 +2611,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                           notify('Opening Live Production Deployment ↗');
                           window.open(project.url?.startsWith('http') ? project.url : `https://${project.url}`, '_blank');
                         }}
-                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
+                        className="group flex-1 min-w-0 md:min-w-[150px] whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 md:px-5 py-2.5 md:py-3 rounded-lg bg-crimson hover:bg-[#e01b1a] text-crispWhite font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-[0_4px_16px_rgba(212,21,20,0.3)] hover:shadow-[0_0_22px_rgba(212,21,20,0.55)] cursor-pointer"
                       >
                         <span>Live Demo</span>
                         <span className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -2626,7 +2626,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                           notify('Opening GitHub Repository ↗');
                           window.open(project.githubUrl || 'https://github.com/suthankishore', '_blank');
                         }}
-                        className="group flex-1 min-w-[130px] sm:min-w-[150px] inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
+                        className="group flex-1 min-w-0 md:min-w-[150px] whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-3 md:px-5 py-2.5 md:py-3 rounded-lg border border-borderSubtle hover:border-silver bg-surface hover:bg-gradient-to-b hover:from-[#23272E] hover:to-[#13161A] text-silver hover:text-crispWhite font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:shadow-[0_0_20px_rgba(197,201,206,0.2)] cursor-pointer"
                       >
                         <span>GitHub Code</span>
                         <span className="inline-block text-silver group-hover:text-crispWhite transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -2635,8 +2635,8 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
                   )}
                 </div>
 
-                {/* Right: Clean Live Interactive UI Preview Window (7 cols, Zero Extra Top Headers) */}
-                <div className="lg:col-span-7 flex justify-center lg:justify-end">
+                {/* Right: Clean Live Interactive UI Preview Window (hidden on <768px mobile, unchanged on >=768px) */}
+                <div className="hidden md:flex lg:col-span-7 justify-center lg:justify-end">
                   <div id="modal-live-stage" className="w-full max-w-[580px]">
                     {renderInteractiveEngine()}
                   </div>
@@ -2645,7 +2645,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
               </div>
             </div>
 
-            <div className="pt-2 flex items-center justify-center">
+            <div className="hidden md:flex pt-1 md:pt-2 items-center justify-center">
               <span className="font-mono text-[10px] tracking-[0.22em] text-mutedSilver uppercase">
                 Scroll for Case Study <span className="text-crimson">↓</span>
               </span>
@@ -2653,121 +2653,121 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
           </div>
 
           {/* SECTION 2: BALANCED CASE STUDY BREAKDOWN */}
-          <div className="border-t border-borderDark pt-14 pb-10 space-y-10">
+          <div className="border-t border-borderDark pt-8 pb-6 space-y-6 md:pt-14 md:pb-10 md:space-y-10">
             {/* Row 1: Problem & Solution (Equal-height columns) */}
             <Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
-              {/* 01. THE PROBLEM */}
-              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
-                <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-                  THE PROBLEM
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 pb-6 md:gap-y-10 md:pb-10 border-b border-borderDark/70 items-stretch">
+                {/* 01. THE PROBLEM */}
+                <div className="h-full space-y-2 md:space-y-3 border-l-2 border-borderDark pl-3.5 md:pl-5">
+                  <div className="font-mono text-[11px] md:text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+                    THE PROBLEM
+                  </div>
+                  {project.problemPoints ? (
+                    <ul className="space-y-2 md:space-y-2.5 font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                      {project.problemPoints.map((pt, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2 md:gap-2.5">
+                          <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                      {project.problem}
+                    </p>
+                  )}
                 </div>
-                {project.problemPoints ? (
-                  <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                    {project.problemPoints.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
-                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                    {project.problem}
-                  </p>
-                )}
-              </div>
 
-              {/* 02. THE SOLUTION */}
-              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
-                <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
-                  THE SOLUTION
+                {/* 02. THE SOLUTION */}
+                <div className="h-full space-y-2 md:space-y-3 border-l-2 border-borderDark pl-3.5 md:pl-5">
+                  <div className="font-mono text-[11px] md:text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
+                    THE SOLUTION
+                  </div>
+                  {project.solutionPoints ? (
+                    <ul className="space-y-2 md:space-y-2.5 font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                      {project.solutionPoints.map((pt, sIdx) => (
+                        <li key={sIdx} className="flex items-start gap-2 md:gap-2.5">
+                          <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                      {project.solution}
+                    </p>
+                  )}
                 </div>
-                {project.solutionPoints ? (
-                  <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                    {project.solutionPoints.map((pt, sIdx) => (
-                      <li key={sIdx} className="flex items-start gap-2.5">
-                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                    {project.solution}
-                  </p>
-                )}
               </div>
-            </div>
             </Reveal>
 
             {/* Row 2: Key Features & Impact & Business Value (Equal-height columns) */}
             <Reveal delay={35}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 pb-10 border-b border-borderDark/70 items-stretch">
-              {/* 03. KEY FEATURES */}
-              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
-                <div className="font-mono text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
-                  KEY FEATURES
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 pb-6 md:gap-y-10 md:pb-10 border-b border-borderDark/70 items-stretch">
+                {/* 03. KEY FEATURES */}
+                <div className="h-full space-y-2 md:space-y-3 border-l-2 border-borderDark pl-3.5 md:pl-5">
+                  <div className="font-mono text-[11px] md:text-xs tracking-[0.18em] text-crispWhite uppercase font-semibold">
+                    KEY FEATURES
+                  </div>
+                  <ul className="space-y-2 md:space-y-2.5 font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                    {(project.features || []).map((feature, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2 md:gap-2.5">
+                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                        {renderTitledBullet(feature)}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                  {(project.features || []).map((feature, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2.5">
-                      <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                      {renderTitledBullet(feature)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
 
-              {/* 04. IMPACT & BUSINESS VALUE */}
-              <div className="h-full space-y-3 border-l-2 border-borderDark pl-5">
-                <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-                  IMPACT &amp; BUSINESS VALUE
+                {/* 04. IMPACT & BUSINESS VALUE */}
+                <div className="h-full space-y-2 md:space-y-3 border-l-2 border-borderDark pl-3.5 md:pl-5">
+                  <div className="font-mono text-[11px] md:text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+                    IMPACT &amp; BUSINESS VALUE
+                  </div>
+                  <ul className="space-y-2 md:space-y-2.5 font-sans text-xs md:text-[15px] text-silver leading-relaxed">
+                    {(project.businessValue || []).map((b, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-2 md:gap-2.5">
+                        <span className="text-crimson font-mono font-bold mt-0.5">→</span>
+                        {renderTitledBullet(b)}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-2.5 font-sans text-sm sm:text-[15px] text-silver leading-relaxed">
-                  {(project.businessValue || []).map((b, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2.5">
-                      <span className="text-crimson font-mono font-bold mt-0.5">→</span>
-                      {renderTitledBullet(b)}
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
             </Reveal>
 
             {/* Row 3: TECH STACK USED (Full Width) */}
             <Reveal delay={45}>
-            <div className="space-y-4 border-l-2 border-borderDark pl-5">
-              <div className="font-mono text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
-                TECH STACK USED
+              <div className="space-y-3 md:space-y-4 border-l-2 border-borderDark pl-3.5 md:pl-5">
+                <div className="font-mono text-[11px] md:text-xs tracking-[0.18em] text-crimson uppercase font-semibold">
+                  TECH STACK USED
+                </div>
+                <div className="flex flex-wrap gap-2 md:gap-2.5">
+                  {(project.fullTech || project.tech || []).map((techName, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="px-2.5 py-1 md:px-3.5 md:py-1.5 rounded-lg bg-surface border border-borderSubtle hover:border-crimson/55 hover:bg-crimson/[0.06] hover:text-crispWhite font-mono text-[11px] md:text-xs text-silver transition-all duration-200"
+                    >
+                      {techName}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2.5">
-                {(project.fullTech || project.tech || []).map((techName, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-3.5 py-1.5 rounded-lg bg-surface border border-borderSubtle hover:border-crimson/55 hover:bg-crimson/[0.06] hover:text-crispWhite font-mono text-xs text-silver transition-all duration-200"
-                  >
-                    {techName}
-                  </span>
-                ))}
-              </div>
-            </div>
             </Reveal>
 
             {/* Row 4: Compact Segmented Paginator Strip */}
             {onSelectProject && (
-              <div className="pt-8 border-t border-borderDark flex items-center justify-center">
+              <div className="pt-6 md:pt-8 border-t border-borderDark flex items-center justify-center">
                 <div className="inline-flex items-center rounded-xl bg-surface border border-borderSubtle divide-x divide-borderDark overflow-hidden shadow-lg font-mono text-xs uppercase tracking-wider">
                   <button
                     onClick={() => onSelectProject(prevProject)}
-                    className="px-4 sm:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group"
+                    className="px-4 md:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group whitespace-nowrap"
                   >
                     <span className="text-crimson font-bold transition-transform duration-300 group-hover:-translate-x-0.5">←</span>
                     <span>Prev</span>
                   </button>
 
-                  <span className="px-4 py-2.5 text-[11px] tracking-[0.2em] text-mutedSilver bg-obsidian/60 select-none">
+                  <span className="px-4 py-2.5 text-[11px] tracking-[0.2em] text-mutedSilver bg-obsidian/60 select-none whitespace-nowrap">
                     <span className="text-crimson font-semibold">{String(safeIdx + 1).padStart(2, '0')}</span>
                     {' / '}
                     {String(projectsData.length).padStart(2, '0')}
@@ -2775,7 +2775,7 @@ export default function ProjectModal({ project, isOpen, onClose, onSelectProject
 
                   <button
                     onClick={() => onSelectProject(nextProject)}
-                    className="px-4 sm:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group"
+                    className="px-4 md:px-5 py-2.5 inline-flex items-center gap-2 text-silver hover:text-crispWhite hover:bg-crimson/10 transition-colors cursor-pointer group whitespace-nowrap"
                   >
                     <span>Next</span>
                     <span className="text-crimson font-bold transition-transform duration-300 group-hover:translate-x-0.5">→</span>

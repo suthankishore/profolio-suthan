@@ -104,7 +104,7 @@ export default function ContactRow({ onShowToast }) {
                 rel="noreferrer"
                 className="font-mono text-xs sm:text-sm text-crispWhite hover:text-crimson transition-colors truncate"
               >
-                linkedin.com/in/suthankishore
+                linkedin.com/in/suthan-k2005
               </a>
             </div>
           </div>
