@@ -55,13 +55,13 @@ export default function ContactForm({ onShowToast }) {
           <label className="block font-mono text-[10px] sm:text-[11px] text-mutedSilver uppercase tracking-wider font-semibold">
             WHAT ARE WE DISCUSSING?
           </label>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2.5">
             {['Full-Time Role', 'Internship', 'Freelance Project'].map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setFormData((prev) => ({ ...prev, inquiryType: option }))}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-sans transition-all border ${
+                className={`px-2 py-2 sm:px-4 sm:py-2 rounded-xl text-[10px] sm:text-sm font-sans whitespace-nowrap shrink-0 transition-all border ${
                   formData.inquiryType === option
                     ? 'border-crimson text-white bg-crimson/15 shadow-[0_0_12px_rgba(212,21,20,0.2)] font-medium'
                     : 'border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:text-white hover:border-neutral-700'

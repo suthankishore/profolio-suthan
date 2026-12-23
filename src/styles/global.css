@@ -302,3 +302,16 @@
     transition: none !important;
   }
 }
+
+/* Mobile-only smooth text justification without wide word-spacing gaps */
+@media (max-width: 639px) {
+  .mobile-clean-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+    word-spacing: -0.02em;
+  }
+}

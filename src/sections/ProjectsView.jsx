@@ -265,8 +265,8 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
             {/* Card Details */}
             <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
-                {/* Top Badge Row: Left-aligned on mobile, right-aligned on desktop */}
-                <div className="flex items-center justify-start sm:justify-end font-mono text-xs">
+                {/* Top Badge Row: Right-aligned Live Status Capsule */}
+                <div className="flex items-center justify-end font-mono text-xs">
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase transition-colors ${
                       project.type === 'client'
@@ -291,11 +291,11 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
               </div>
 
               <div className="pt-3.5 border-t border-borderDark flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-nowrap sm:flex-wrap items-center gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar">
                   {project.tech.slice(0, 4).map((t, idx) => (
                     <span
                       key={idx}
-                      className="font-mono text-[10px] sm:text-[11px] text-silver/90 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap transition-colors"
+                      className="font-mono text-[8.5px] sm:text-[11px] text-silver/90 px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.03] border border-white/[0.07] group-hover:border-white/[0.14] whitespace-nowrap shrink-0 transition-colors"
                     >
                       {t}
                     </span>

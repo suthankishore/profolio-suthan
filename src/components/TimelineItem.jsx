@@ -105,8 +105,27 @@ export default function TimelineItem() {
                 ))}
               </ul>
 
-              {/* Bottom Tech Stack Tags (Matching ProjectCard & SkillGroup) */}
-              <div className="pt-3 border-t border-borderDark/60 flex flex-wrap items-center gap-2 font-mono text-xs text-mutedSilver">
+              {/* Bottom Tech Stack Tags (Mobile: 3 per row without STACK //; Desktop: unchanged) */}
+              <div className="pt-3 border-t border-borderDark/60 flex flex-col gap-1.5 sm:hidden font-mono text-xs text-mutedSilver">
+                {[0, 3].map((startIdx) => {
+                  const rowPills = item.techPills.slice(startIdx, startIdx + 3);
+                  if (rowPills.length === 0) return null;
+                  return (
+                    <div key={startIdx} className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar">
+                      {rowPills.map((pill, pillIdx) => (
+                        <span
+                          key={pillIdx}
+                          className="px-2 py-0.5 rounded bg-surfaceAlt border border-borderSubtle text-silver text-[9.5px] font-mono whitespace-nowrap shrink-0 group-hover:border-crimson/30 transition-colors"
+                        >
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="hidden sm:flex pt-3 border-t border-borderDark/60 flex-wrap items-center gap-2 font-mono text-xs text-mutedSilver">
                 <span className="text-mutedSilver uppercase text-[10px] tracking-wider font-semibold">STACK //</span>
                 {item.techPills.map((pill, pillIdx) => (
                   <span

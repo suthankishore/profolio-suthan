@@ -70,11 +70,11 @@ export default function AboutView({ onShowToast }) {
             </h3>
 
             <div className="space-y-3 sm:space-y-4 max-w-3xl">
-              <p className="font-sans text-[13.5px] sm:text-base text-silver/90 leading-relaxed text-left">
-                {profileData.detailedBio}
+              <p className="font-sans text-[13px] sm:text-base text-silver/90 leading-relaxed mobile-clean-justify sm:text-left">
+                {profileData.detailedBio.replace(/—/g, '—\u200B')}
               </p>
 
-              <p className="font-sans text-[13.5px] sm:text-base text-silver/90 leading-relaxed text-left">
+              <p className="font-sans text-[13px] sm:text-base text-silver/90 leading-relaxed mobile-clean-justify sm:text-left">
                 I focus on writing maintainable code and building user interfaces that solve real operational problems. I also package responsive web apps into Android builds (Capacitor / PWA) when clients need mobile access. I am currently looking for Full-Time and Internship opportunities where I can contribute to production software, collaborate with strong engineering teams, and grow as a developer.
               </p>
             </div>

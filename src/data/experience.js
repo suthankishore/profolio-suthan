@@ -36,7 +36,8 @@ export const experienceData = [
     isCurrent: true,
     points: [
       "Designed, engineered, and deployed 4 production client web applications—including Thatha Patti Kadai POS, V2 Cinematic Studio Portal, Madhuram Honey D2C, and Sidx Portfolio.",
-      "Owned the complete delivery lifecycle from client requirement discovery and database schema design (SQL & Firestore) to responsive UI development, media optimization (Cloudinary), and cloud hosting."
+      "Owned the complete delivery lifecycle from client requirement discovery and database schema design (SQL & Firestore) to responsive UI development, media optimization (Cloudinary), and cloud hosting.",
+      "Built and packaged mobile-ready Android builds (Capacitor) tailored to client needs, ensuring smooth usability across desktop and smartphone viewports."
     ],
     techPills: ["React", "Python", "Django / Flask", "SQL", "Firebase", "Vercel & Render"]
   }
