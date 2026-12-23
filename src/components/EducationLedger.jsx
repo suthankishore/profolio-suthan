@@ -9,32 +9,21 @@ export default function EducationLedger() {
           key={idx}
           className="py-5 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-3.5 md:gap-8 group transition-colors hover:bg-surface/30 px-2 sm:px-5 rounded-lg"
         >
-          {/* Column 1: Date with status dot (+ Mobile Top-Right Badge) */}
-          <div className="md:w-52 shrink-0 flex items-center justify-between gap-2.5 md:justify-start md:gap-3">
-            <div className="flex items-center gap-2.5 md:gap-3 min-w-0">
-              <span
-                className={`inline-block w-2 h-2 md:w-2.5 md:h-2.5 rounded-full shrink-0 ${item.periodCrimson
-                  ? 'bg-crimson shadow-[0_0_8px_rgba(212,21,20,0.8)] crimson-pulse'
-                  : 'bg-neutral-500'
-                  }`}
-              />
-              <span
-                className={`font-mono text-[11px] sm:text-sm tracking-wider truncate ${item.periodCrimson
-                  ? 'text-crimson font-semibold'
-                  : 'text-neutral-400'
-                  }`}
-              >
-                {item.period}
-              </span>
-            </div>
-
+          {/* Column 1: Date with status dot */}
+          <div className="md:w-52 shrink-0 flex items-center gap-3">
             <span
-              className={`md:hidden shrink-0 inline-block font-mono text-[10px] px-2.5 py-0.5 rounded border tracking-wider uppercase ${item.isCrimsonStatus
-                ? 'text-crimson border-crimson/40 bg-crimson/10 font-semibold shadow-[0_0_10px_rgba(212,21,20,0.15)]'
-                : 'text-neutral-300 border-neutral-800 bg-neutral-900/60 font-medium'
+              className={`inline-block w-2.5 h-2.5 rounded-full shrink-0 ${item.periodCrimson
+                ? 'bg-crimson shadow-[0_0_8px_rgba(212,21,20,0.8)] crimson-pulse'
+                : 'bg-neutral-500'
+                }`}
+            />
+            <span
+              className={`font-mono text-xs sm:text-sm tracking-wider ${item.periodCrimson
+                ? 'text-crimson font-semibold'
+                : 'text-neutral-400'
                 }`}
             >
-              {item.statusBadge}
+              {item.period}
             </span>
           </div>
 
@@ -57,8 +46,8 @@ export default function EducationLedger() {
             </p>
           </div>
 
-          {/* Column 3: Status / CGPA Badge (Desktop unchanged) */}
-          <div className="hidden md:flex shrink-0 md:text-right items-center md:justify-end">
+          {/* Column 3: Status / CGPA Badge */}
+          <div className="shrink-0 md:text-right flex items-center md:justify-end">
             <span
               className={`inline-block font-mono text-xs sm:text-[13px] px-3.5 py-1.5 rounded border tracking-wider uppercase ${item.isCrimsonStatus
                 ? 'text-crimson border-crimson/40 bg-crimson/10 font-semibold shadow-[0_0_12px_rgba(212,21,20,0.15)]'

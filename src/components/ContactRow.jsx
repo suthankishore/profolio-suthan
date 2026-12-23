@@ -29,12 +29,15 @@ export default function ContactRow({ onShowToast }) {
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
               EMAIL
             </span>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Mail className="w-4 h-4 text-crimson shrink-0" />
-              <span className="font-mono text-xs sm:text-sm text-crispWhite truncate">
+            <a
+              href={`mailto:${profileData.email}?subject=Portfolio%20Inquiry`}
+              className="group flex items-center gap-2.5 min-w-0"
+            >
+              <Mail className="w-4 h-4 text-crimson shrink-0 group-hover:scale-110 transition-transform duration-200" />
+              <span className="font-mono text-xs sm:text-sm text-crispWhite group-hover:text-crimson transition-colors truncate">
                 {profileData.email}
               </span>
-            </div>
+            </a>
           </div>
           <button
             onClick={() => copyToClipboard(profileData.email, 'email', 'email')}
@@ -56,12 +59,17 @@ export default function ContactRow({ onShowToast }) {
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
               PHONE / WHATSAPP
             </span>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Phone className="w-4 h-4 text-crimson shrink-0" />
-              <span className="font-mono text-xs sm:text-sm text-crispWhite truncate">
+            <a
+              href={`https://wa.me/${profileData.phoneRaw.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-2.5 min-w-0"
+            >
+              <Phone className="w-4 h-4 text-crimson shrink-0 group-hover:scale-110 transition-transform duration-200" />
+              <span className="font-mono text-xs sm:text-sm text-crispWhite group-hover:text-crimson transition-colors truncate">
                 {profileData.phone}
               </span>
-            </div>
+            </a>
           </div>
           <button
             onClick={() => copyToClipboard(profileData.phoneRaw, 'phone number', 'phone')}
@@ -83,7 +91,12 @@ export default function ContactRow({ onShowToast }) {
             <span className="font-mono text-[10px] text-mutedSilver tracking-widest uppercase block">
               LINKEDIN
             </span>
-            <div className="flex items-center gap-2.5">
+            <a
+              href={profileData.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-2.5 min-w-0"
+            >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -91,22 +104,17 @@ export default function ContactRow({ onShowToast }) {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-4 h-4 text-crimson shrink-0"
+                className="w-4 h-4 text-crimson shrink-0 group-hover:scale-110 transition-transform duration-200"
                 aria-hidden="true"
               >
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                 <rect width="4" height="12" x="2" y="9" />
                 <circle cx="4" cy="4" r="2" />
               </svg>
-              <a
-                href={profileData.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs sm:text-sm text-crispWhite hover:text-crimson transition-colors truncate"
-              >
+              <span className="font-mono text-xs sm:text-sm text-crispWhite group-hover:text-crimson transition-colors truncate">
                 linkedin.com/in/suthan-k2005
-              </a>
-            </div>
+              </span>
+            </a>
           </div>
           <a
             href={profileData.linkedin}

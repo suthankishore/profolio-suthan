@@ -32,7 +32,7 @@ function renderCardPreviewSnapshot(id) {
         <img
           src={thathaPattiKadaiImg}
           alt="Thatha Patti Kadai POS"
-          className="w-full h-full object-cover object-top grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500 ease-out"
+          className="w-full h-full object-cover object-top md:grayscale md:contrast-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500 ease-out"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none" />
       </div>
@@ -44,7 +44,7 @@ function renderCardPreviewSnapshot(id) {
         <img
           src={v2StudioImage}
           alt="V2 Cinematic Studio"
-          className="w-full h-full object-cover object-top grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500 ease-out"
+          className="w-full h-full object-cover object-top md:grayscale md:contrast-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-500 ease-out"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent pointer-events-none" />
       </div>
@@ -242,7 +242,7 @@ export default function ProjectsView({ onOpenCaseStudy, onOpenProject, onShowToa
                     alt={project.title}
                     className={`w-full h-full object-cover ${
                       project.id === 'aquapure' ? 'object-center' : 'object-top'
-                    } grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out`}
+                    } md:grayscale md:contrast-110 md:brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:scale-105 transition-all duration-500 ease-out`}
                   />
                 </div>
                 {/* Subtle dark gradient fade into card body */}

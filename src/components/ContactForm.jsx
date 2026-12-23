@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { CheckCircle2, AlertCircle } from 'lucide-react';
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
 
 export default function ContactForm({ onShowToast }) {
   const [formData, setFormData] = useState({
@@ -12,23 +17,51 @@ export default function ContactForm({ onShowToast }) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
+    if (errorMsg) setErrorMsg('');
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       onShowToast?.("Please complete all required fields.");
       return;
     }
 
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      const msg = "EmailJS is not configured yet. Please add your Service ID, Template ID, and Public Key.";
+      setErrorMsg(msg);
+      onShowToast?.(msg);
+      return;
+    }
+
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name.trim(),
+          name: formData.name.trim(),
+          from_email: formData.email.trim(),
+          email: formData.email.trim(),
+          reply_to: formData.email.trim(),
+          phone: formData.phone.trim() || 'Not provided',
+          inquiry_type: formData.inquiryType,
+          message: formData.message.trim(),
+          to_name: 'Suthan Kishore',
+          to_email: 'suthankishore001@gmail.com'
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+
       setSubmitted(true);
-      onShowToast?.("Message dispatched to Suthan Kishore!");
+      onShowToast?.("Message sent to suthankishore001@gmail.com!");
       setFormData({
         name: '',
         email: '',
@@ -37,11 +70,18 @@ export default function ContactForm({ onShowToast }) {
         message: ''
       });
       setTimeout(() => setSubmitted(false), 5000);
-    }, 600);
+    } catch (err) {
+      console.error('EmailJS send error:', err);
+      const msg = "Failed to send message right now. Please try again or email directly.";
+      setErrorMsg(msg);
+      onShowToast?.(msg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-[#0A0A0A] border border-crimson/25 rounded-2xl p-5 sm:p-8 lg:p-9 shadow-[0_0_20px_rgba(212,21,20,0.08)] transition-all duration-300 hover:border-crimson/40 hover:shadow-[0_0_25px_rgba(212,21,20,0.12)] space-y-5 sm:space-y-6">
+    <div className="bg-[#0D0B0C] sm:bg-[#0A0A0A] border border-crimson/55 sm:border-crimson/25 rounded-2xl p-5 sm:p-8 lg:p-9 shadow-[0_0_26px_rgba(212,21,20,0.22)] sm:shadow-[0_0_20px_rgba(212,21,20,0.08)] transition-all duration-300 hover:border-crimson/40 hover:shadow-[0_0_25px_rgba(212,21,20,0.12)] space-y-5 sm:space-y-6">
       {/* Form Header */}
       <div>
         <p className="font-sans text-sm sm:text-base text-silver/85 leading-relaxed">
@@ -136,6 +176,13 @@ export default function ContactForm({ onShowToast }) {
             className="w-full bg-[#111111] border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-crimson/80 focus:ring-1 focus:ring-crimson/80 transition-colors resize-none min-h-[110px]"
           />
         </div>
+
+        {errorMsg && (
+          <div className="flex items-start gap-2 rounded-xl border border-crimson/50 bg-crimson/10 px-3.5 py-2.5 text-xs text-crimson font-sans">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
         {/* Large Crimson Submit Button */}
         <button
